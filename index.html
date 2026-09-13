@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=23" />
+<link rel="stylesheet" href="assets/style.css?v=24" />
 <style>
 /* ============ SIGNAL-CHAIN DIAGRAM (animated) ============
    Self-contained on purpose: every selector is scoped under .hd, and
@@ -834,7 +834,12 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <span>Josué Aldana-Aguilar</span>
-    <span class="footer-meta">San Salvador · <span id="year"></span></span>
+    <!-- The separator is the way in to /bitacora, the private working
+         document. It carries no styling of its own, so it reads as the
+         punctuation it looks like; the page behind it is encrypted and asks
+         for a password, which is what actually keeps it private. -->
+    <span class="footer-meta">San Salvador <a class="footer-dot" href="/bitacora"
+      rel="nofollow" aria-label="Bitácora">·</a> <span id="year"></span></span>
   </div>
 </footer>
 

@@ -15,3 +15,10 @@ node_modules/
 # Python bytecode de los proyectos
 __pycache__/
 *.pyc
+
+# Documento privado: el TEXTO PLANO no se publica nunca. El repositorio es
+# público, así que privado/ queda fuera entero salvo el .enc.json cifrado, que
+# es lo único que el build embebe en la página. La contraseña no vive aquí ni
+# en ningún otro archivo del repositorio.
+/privado/*
+!/privado/*.enc.json

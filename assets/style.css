@@ -702,6 +702,16 @@ a { color: inherit; text-decoration: none; }
   gap: 14px; font-size: 13.5px; color: var(--ink-dim);
 }
 .footer-meta { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); }
+/* The separator in the footer meta is a link to the private working document.
+   It inherits everything so it stays punctuation to the eye — no colour, no
+   underline, no pointer — and only the focus ring gives it away, which is the
+   one case where hiding it would be wrong. */
+.footer-dot {
+  color: inherit; text-decoration: none; cursor: default;
+  padding: 0 2px; margin: 0 -2px;
+}
+.footer-dot:hover { color: inherit; }
+.footer-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ============================================================
    Article pages (articles/*.html)

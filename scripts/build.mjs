@@ -4,13 +4,16 @@
  *
  *   node scripts/build.mjs
  *
- * Two jobs:
+ * Three jobs:
  *   1. Render content/*.md into dist/articles/*.html. Drop a markdown file in
  *      content/, push, and the Worker build runs this. Nothing renders markdown
  *      in the browser — each article ships as plain static HTML so the og:* tags
  *      LinkedIn scrapes are really in the document.
  *   2. Copy the hand-written files (index.html, assets/, _headers, robots.txt)
  *      next to them, injecting the article list into index.html on the way.
+ *   3. Paste each privado/*.enc.json into the gate template. Those are private
+ *      documents, already encrypted by scripts/privado.mjs — the build handles
+ *      ciphertext only and never knows the password.
  *
  * dist/ is an ALLOWLIST, and that is the point. The Worker serves this
  * directory and nothing else, so .git, node_modules, content/ and scripts/
@@ -42,6 +45,8 @@ const SITE = 'https://scitechlab-dev.com';
 const PAGES_DIR = path.join(ROOT, 'pages');
 /** Series manifests — series/*.yml becomes /serie/<slug>. */
 const SERIES_DIR = path.join(ROOT, 'series');
+/** Encrypted private documents — privado/<slug>.enc.json becomes /<slug>. */
+const PRIVADO_DIR = path.join(ROOT, 'privado');
 
 /**
  * KaTeX ships its stylesheet and 20 font files inside node_modules. They are
@@ -371,6 +376,49 @@ async function readPages() {
 }
 
 /**
+ * Private documents: privado/<slug>.enc.json becomes dist/<slug>.html.
+ *
+ * The build never sees the plaintext and never learns the password. Everything
+ * it does here is paste an already-sealed blob into the gate template —
+ * scripts/privado.mjs does the encryption, by hand, before the commit.
+ *
+ * What reaches the public is therefore AES-GCM ciphertext plus the form that
+ * asks for the key, on a page that is noindex, absent from the sitemap and
+ * linked from exactly one place. Anyone who fetches it gets base64.
+ */
+async function readPrivado() {
+  if (!existsSync(PRIVADO_DIR)) return [];
+  const files = (await readdir(PRIVADO_DIR)).filter((f) => f.endsWith('.enc.json')).sort();
+  const docs = [];
+
+  for (const file of files) {
+    const slug = file.replace(/\.enc\.json$/, '');
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      fail(`privado/${file}`, `slug "${slug}" must be lowercase letters, digits and dashes`);
+      continue;
+    }
+
+    const raw = await readFile(path.join(PRIVADO_DIR, file), 'utf8');
+    let payload;
+    try {
+      payload = JSON.parse(raw);
+    } catch (err) {
+      fail(`privado/${file}`, `is not valid JSON — ${err.message.split('\n')[0]}`);
+      continue;
+    }
+    // A payload missing any of these decrypts to nothing, which in the browser
+    // looks exactly like a wrong password — a confusing way to find out the
+    // file was truncated. Catch it here instead.
+    for (const key of ['salt', 'iv', 'ct', 'iter']) {
+      if (!payload[key]) fail(`privado/${file}`, `encrypted payload has no "${key}"`);
+    }
+
+    docs.push({ slug, payload: JSON.stringify(payload) });
+  }
+  return docs;
+}
+
+/**
  * Series manifests: series/*.yml becomes dist/serie/<slug>.html.
  *
  * A series index has to list articles that DO NOT EXIST YET — that is most of
@@ -681,6 +729,7 @@ async function main() {
 
   const pages = await readPages();
   const series = await readSeries(posts);
+  const privados = await readPrivado();
   const serieNavBySlug = seriesNavIndex(series);
 
   if (problems.length) {
@@ -759,6 +808,19 @@ async function main() {
       .replace(/\{\{MAIN_V\}\}/g, v.main);
     await writeFile(path.join(DIST, `${page.slug}.html`), localise(html, page.lang));
     console.log(`  → dist/${page.slug}.html`);
+  }
+
+  if (privados.length) {
+    const privTpl = await readFile(path.join(TPL_DIR, 'privado.html'), 'utf8');
+    for (const doc of privados) {
+      // Callback replacement, not a string: the base64 payload is full of the
+      // "$" sequences that String.replace treats as substitution patterns.
+      await writeFile(
+        path.join(DIST, `${doc.slug}.html`),
+        privTpl.replace(/\{\{PAYLOAD\}\}/g, () => doc.payload)
+      );
+      console.log(`  → dist/${doc.slug}.html (cifrado)`);
+    }
   }
 
   if (series.length) await mkdir(path.join(DIST, 'serie'), { recursive: true });

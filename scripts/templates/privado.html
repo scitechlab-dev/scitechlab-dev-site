@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=7" />
+<title>&#160;</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   Private working document. Self-contained on purpose: it borrows the
+   site's palette and its two Plex families, but not assets/style.css —
+   this page has to keep rendering correctly on the day the stylesheet
+   is rewritten, and it takes no part in the cache-busting dance the
+   rest of the site does.
+   ============================================================ */
+:root{
+  --paper:#f1f2f4; --sheet:#ffffff; --fill:#f7f8f9; --band:#edeef1;
+  --line:#d7dae0; --line-2:#b4b9c2;
+  --ink:#14161a; --ink-dim:#565a63; --ink-faint:#6e737e;
+  --accent:#8a5200; --accent-mark:#f0a500; --accent-2:#0e7490;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15.5px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+
+/* ---------- gate ---------- */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+.gate form{
+  background:var(--sheet);border:1px solid var(--line-2);
+  padding:26px 26px 22px;width:min(340px,100%);
+}
+.gate .k{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-faint);display:block;margin-bottom:12px;
+}
+.gate input{
+  width:100%;font-family:var(--mono);font-size:15px;padding:10px 11px;
+  border:1px solid var(--line-2);background:var(--fill);color:var(--ink);border-radius:0;
+}
+.gate input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.gate button{
+  margin-top:10px;width:100%;font-family:var(--sans);font-size:13.5px;font-weight:600;
+  padding:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;
+}
+.gate button:hover{background:#000}
+.gate button[disabled]{opacity:.5;cursor:progress}
+.gate .keep{
+  display:flex;gap:7px;align-items:center;margin-top:12px;
+  font-size:12.5px;color:var(--ink-faint);
+}
+.gate .keep input{width:auto}
+.gate .msg{
+  font-family:var(--mono);font-size:11.5px;color:#9a2a2a;margin:10px 0 0;min-height:1.2em;
+}
+
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:20;background:var(--sheet);
+  border-bottom:1px solid var(--line-2);
+}
+.bar-in{display:flex;align-items:center;gap:16px;height:52px}
+.bar .id{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.bar .meter{flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0}
+.bar .track{flex:1 1 auto;height:4px;background:var(--band);min-width:60px}
+.bar .fill{height:100%;width:0;background:var(--accent-mark);transition:width .25s ease}
+.bar .pct{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);white-space:nowrap}
+.bar .acts{display:flex;gap:6px;flex:0 0 auto}
+.bar button{
+  font-family:var(--mono);font-size:11px;letter-spacing:.04em;padding:6px 9px;
+  border:1px solid var(--line-2);background:var(--sheet);color:var(--ink-dim);cursor:pointer;
+}
+.bar button:hover{border-color:var(--ink);color:var(--ink)}
+.saved{font-family:var(--mono);font-size:11px;color:var(--accent-2);white-space:nowrap;opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+
+/* ---------- document ---------- */
+.doc{background:var(--sheet);border-left:1px solid var(--line);border-right:1px solid var(--line);
+  max-width:1060px;margin:0 auto;padding:0 0 60px}
+.doc-in{padding:0 40px}
+.doc-head{padding:38px 0 26px;border-bottom:1px solid var(--line-2)}
+.doc-head h1{font-size:27px;line-height:1.2;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.doc-head .sub{margin:0;color:var(--ink-dim);font-size:14.5px}
+.doc-head .own{margin:14px 0 0;font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  letter-spacing:.06em;text-transform:uppercase}
+
+/* horizon strip */
+.hz{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);margin:22px 0 0}
+.hz div{background:var(--fill);padding:9px 10px 11px;border-top:3px solid var(--accent-2)}
+.hz div.g{border-top-color:var(--accent-mark)}
+.hz b{display:block;font-family:var(--mono);font-size:12px;font-weight:500}
+.hz i{display:block;font-style:normal;font-size:12.5px;color:var(--accent-2);margin:2px 0 3px}
+.hz span{display:block;font-size:12.5px;color:var(--ink-dim);line-height:1.4}
+.hz em{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-top:5px}
+
+/* layout */
+.cols{display:grid;grid-template-columns:180px minmax(0,1fr);gap:44px;align-items:start}
+nav{position:sticky;top:70px;padding-top:34px;font-size:13px}
+nav ol{list-style:none;margin:0;padding:0}
+nav li{margin:0 0 7px}
+nav a{color:var(--ink-dim);text-decoration:none;border-left:2px solid var(--line);padding-left:10px;display:block}
+nav a:hover{color:var(--accent);border-left-color:var(--accent)}
+nav .n{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-right:6px}
+main{padding:34px 0 0;min-width:0}
+section{margin:0 0 46px;scroll-margin-top:70px}
+h2{font-size:21px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+.deck{color:var(--ink-dim);font-size:14px;margin:0 0 18px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;font-weight:600;margin:26px 0 7px}
+h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:500;margin:18px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin:0 0 5px}
+a{color:var(--accent)}
+
+/* modules */
+.mod{border:1px solid var(--line-2);margin:0 0 14px;background:var(--sheet)}
+.mod-hd{display:flex;gap:12px;align-items:center;padding:11px 15px;background:var(--band);
+  border-bottom:1px solid var(--line-2)}
+.mod-id{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--accent);flex:0 0 auto}
+.mod-nm{font-size:15.5px;font-weight:600;line-height:1.3;flex:1 1 auto;min-width:0}
+.mod-pg{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+.mod-pg .track{width:56px;height:4px;background:var(--line)}
+.mod-pg .fill{height:100%;width:0;background:var(--accent-mark);transition:width .2s}
+.mod-pg .n{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.mod-bd{padding:14px 15px 4px}
+.obj{margin:0 0 12px;font-size:14.5px;color:var(--ink-dim)}
+.meta{font-size:13.5px;color:var(--ink-dim);margin:0 0 10px}
+.meta b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-faint);font-weight:500;display:block;margin-bottom:2px}
+
+/* checklist */
+.ck{list-style:none;margin:0 0 12px;padding:0}
+.ck li{margin:0;border-bottom:1px dotted var(--line)}
+.ck li:last-child{border-bottom:0}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;cursor:pointer;font-size:14.5px}
+.ck label:hover{background:var(--fill)}
+.ck input{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto;width:14px;height:14px;margin:4px 0 0;
+  border:1px solid var(--ink-dim);background:var(--sheet);cursor:pointer;border-radius:0;
+}
+.ck input:checked{background:var(--accent-mark);border-color:var(--accent)}
+.ck input:checked::after{
+  content:"";display:block;width:4px;height:8px;margin:0 0 0 4px;
+  border:solid #14161a;border-width:0 1.6px 1.6px 0;transform:rotate(43deg)
+}
+.ck input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ck input:checked + span{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--line-2)}
+.ck span{min-width:0}
+
+/* comment box */
+.note{border-top:1px solid var(--line);margin:12px -15px 0;padding:10px 15px 12px;background:var(--fill)}
+.note label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-faint);display:block;margin-bottom:5px}
+.note textarea{
+  width:100%;min-height:52px;resize:vertical;font-family:var(--sans);font-size:14px;line-height:1.55;
+  color:var(--ink);background:var(--sheet);border:1px solid var(--line);padding:8px 9px;border-radius:0;
+}
+.note textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.note textarea::placeholder{color:#9aa0a8}
+
+/* tables */
+.tbl{overflow-x:auto;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:500;color:var(--ink-faint);text-align:left;padding:0 11px 7px 0;
+  border-bottom:1px solid var(--line-2);vertical-align:bottom;white-space:nowrap}
+td{padding:9px 11px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+td:last-child,th:last-child{padding-right:0}
+.q{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--ink-dim)}
+.grid td.c,.grid th.c{text-align:center;padding-right:11px;width:58px}
+.grid input{
+  appearance:none;-webkit-appearance:none;width:14px;height:14px;border:1px solid var(--ink-dim);
+  background:var(--sheet);cursor:pointer;border-radius:0;vertical-align:middle;margin:0;
+}
+.grid input:checked{background:var(--accent-mark);border-color:var(--accent)}
+.grid input:checked::after{
+  content:"";display:block;width:4px;height:8px;margin:0 0 0 4px;
+  border:solid #14161a;border-width:0 1.6px 1.6px 0;transform:rotate(43deg)
+}
+.grid input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* tags */
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 6px;border:1px solid var(--line-2);white-space:nowrap;display:inline-block;
+  vertical-align:1px;color:var(--ink-dim);background:var(--band)}
+.t-paper{color:var(--accent);background:#fdf4e3;border-color:#e8d5ac}
+.t-repo{color:var(--accent-2);background:#e7f3f6;border-color:#bcd8de}
+.t-int{color:var(--ink-faint);background:transparent;border-style:dashed}
+
+/* callouts */
+.rule{border-left:3px solid var(--accent-2);background:var(--fill);padding:11px 15px;margin:0 0 12px}
+.rule p:last-child{margin-bottom:0}
+.rule b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent-2);display:block;margin-bottom:4px;font-weight:500}
+.rule.warn{border-left-color:var(--accent)}
+.rule.warn b{color:var(--accent)}
+
+.doc-foot{border-top:1px solid var(--line);margin-top:34px;padding:16px 0 0;
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+
+@media (max-width:900px){
+  .doc-in{padding:0 20px}
+  .cols{grid-template-columns:1fr;gap:0}
+  nav{position:static;padding:22px 0;border-bottom:1px solid var(--line)}
+  nav ol{columns:2;column-gap:20px}
+  main{padding-top:26px}
+  .hz{grid-template-columns:repeat(2,1fr)}
+  .doc-head h1{font-size:22px}
+  .note{margin-left:-15px;margin-right:-15px}
+  .bar .id{display:none}
+}
+@media print{
+  .bar,nav,.gate{display:none!important}
+  body{background:#fff;font-size:10.5pt}
+  .doc{border:0}
+  .cols{grid-template-columns:1fr}
+  section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form id="f" autocomplete="off">
+    <span class="k">Acceso</span>
+    <input id="pw" type="password" autocomplete="current-password" aria-label="Contraseña" autofocus />
+    <button type="submit" id="go">Abrir</button>
+    <label class="keep"><input type="checkbox" id="keep" /> Recordar en este equipo</label>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap bar-in">
+    <span class="id">Bitácora</span>
+    <span class="meter">
+      <span class="track"><span class="fill" id="gfill"></span></span>
+      <span class="pct" id="gpct">0 / 0</span>
+    </span>
+    <span class="saved" id="saved">guardado</span>
+    <span class="acts">
+      <button type="button" id="exp" title="Descargar el progreso como JSON">Respaldo</button>
+      <button type="button" id="imp" title="Restaurar un respaldo">Restaurar</button>
+      <button type="button" id="lock" title="Cerrar y olvidar la contraseña">Cerrar</button>
+    </span>
+    <input type="file" id="file" accept="application/json" hidden />
+  </div>
+</div>
+
+<div class="doc" id="doc" hidden><div class="doc-in" id="docin"></div></div>
+
+<script type="application/json" id="payload">{{PAYLOAD}}</script>
+<script>
+(function () {
+  'use strict';
+
+  /* Where the progress lives. localStorage, this browser only: the document is
+     encrypted at rest and there is no back end to sync to, so the Respaldo
+     button is the whole backup story. */
+  var STORE = 'stl.bitacora.v1';
+  var PASS_KEY = 'stl.bitacora.pw';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { v: 1, ck: {}, nt: {}, ts: null };
+
+  /* ---------- storage, every access guarded ---------- */
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        state = { v: 1, ck: o.ck || {}, nt: o.nt || {}, ts: o.ts || null };
+      }
+    } catch (e) {}
+  }
+  function save() {
+    state.ts = new Date().toISOString();
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+    flash();
+  }
+  var flashT;
+  function flash() {
+    var el = $('saved');
+    el.classList.add('on');
+    clearTimeout(flashT);
+    flashT = setTimeout(function () { el.classList.remove('on'); }, 1400);
+  }
+
+  /* ---------- crypto ---------- */
+  function b64(s) {
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function decrypt(password) {
+    var p = JSON.parse($('payload').textContent);
+    var enc = new TextEncoder();
+    return crypto.subtle
+      .importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64(p.salt), iterations: p.iter, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+        );
+      })
+      .then(function (key) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, b64(p.ct));
+      })
+      .then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+
+  /* ---------- progress ---------- */
+  function refresh() {
+    var all = document.querySelectorAll('#docin input[type=checkbox][data-k]');
+    var done = 0;
+    for (var i = 0; i < all.length; i++) if (all[i].checked) done++;
+    $('gfill').style.width = (all.length ? Math.round((done / all.length) * 100) : 0) + '%';
+    $('gpct').textContent = done + ' / ' + all.length;
+
+    var mods = document.querySelectorAll('#docin [data-mod]');
+    for (var m = 0; m < mods.length; m++) {
+      var host = mods[m].querySelector('.mod-pg');
+      if (!host) continue;
+      var boxes = mods[m].querySelectorAll('input[type=checkbox][data-k]');
+      var d = 0;
+      for (var j = 0; j < boxes.length; j++) if (boxes[j].checked) d++;
+      host.querySelector('.fill').style.width =
+        (boxes.length ? Math.round((d / boxes.length) * 100) : 0) + '%';
+      host.querySelector('.n').textContent = d + '/' + boxes.length;
+    }
+  }
+
+  /* ---------- hydration ---------- */
+  function grow(ta) {
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(52, ta.scrollHeight + 2) + 'px';
+  }
+  function hydrate() {
+    /* Every module header gets its own meter, built here rather than written
+       into the document, so adding a module to the source is nothing but
+       markup. */
+    var heads = document.querySelectorAll('#docin [data-mod] .mod-hd');
+    for (var h = 0; h < heads.length; h++) {
+      if (heads[h].querySelector('.mod-pg')) continue;
+      var pg = document.createElement('span');
+      pg.className = 'mod-pg';
+      pg.innerHTML = '<span class="track"><span class="fill"></span></span><span class="n"></span>';
+      heads[h].appendChild(pg);
+    }
+
+    var boxes = document.querySelectorAll('#docin input[type=checkbox][data-k]');
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = !!state.ck[boxes[i].dataset.k];
+
+    var notes = document.querySelectorAll('#docin textarea[data-n]');
+    for (var j = 0; j < notes.length; j++) {
+      notes[j].value = state.nt[notes[j].dataset.n] || '';
+      grow(notes[j]);
+    }
+    refresh();
+  }
+
+  var noteT;
+  function bind() {
+    var docin = $('docin');
+
+    docin.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t.type !== 'checkbox' || !t.dataset.k) return;
+      if (t.checked) state.ck[t.dataset.k] = 1; else delete state.ck[t.dataset.k];
+      refresh();
+      save();
+    });
+
+    docin.addEventListener('input', function (ev) {
+      var t = ev.target;
+      if (t.tagName !== 'TEXTAREA' || !t.dataset.n) return;
+      grow(t);
+      if (t.value.trim()) state.nt[t.dataset.n] = t.value; else delete state.nt[t.dataset.n];
+      clearTimeout(noteT);
+      noteT = setTimeout(save, 500);
+    });
+
+    $('exp').addEventListener('click', function () {
+      var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'bitacora-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+
+    $('imp').addEventListener('click', function () { $('file').click(); });
+    $('file').addEventListener('change', function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      f.text().then(function (txt) {
+        var o;
+        try { o = JSON.parse(txt); } catch (e) { return; }
+        if (!o || typeof o !== 'object') return;
+        state.ck = o.ck || {};
+        state.nt = o.nt || {};
+        hydrate();
+        save();
+      });
+      ev.target.value = '';
+    });
+
+    $('lock').addEventListener('click', function () {
+      try { sessionStorage.removeItem(PASS_KEY); localStorage.removeItem(PASS_KEY); } catch (e) {}
+      location.reload();
+    });
+  }
+
+  function open(html) {
+    $('docin').innerHTML = html;
+    $('gate').hidden = true;
+    $('bar').hidden = false;
+    $('doc').hidden = false;
+    var h1 = document.querySelector('#docin h1');
+    if (h1) document.title = h1.textContent;
+    load();
+    hydrate();
+    bind();
+  }
+
+  function attempt(pw, remember, onFail) {
+    return decrypt(pw).then(
+      function (html) {
+        try { (remember ? localStorage : sessionStorage).setItem(PASS_KEY, pw); } catch (e) {}
+        open(html);
+      },
+      function () { if (onFail) onFail(); }
+    );
+  }
+
+  /* crypto.subtle exists only in a secure context: https, or localhost while
+     developing. Opened straight off disk there is no crypto.subtle at all, and
+     that failure deserves its own message rather than looking like a wrong
+     password. */
+  if (!window.crypto || !crypto.subtle) {
+    $('msg').textContent = 'Requiere https (o localhost).';
+    $('pw').disabled = true;
+    $('go').disabled = true;
+    return;
+  }
+
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var pw = $('pw').value;
+    if (!pw) return;
+    $('go').disabled = true;
+    $('msg').textContent = '';
+    attempt(pw, $('keep').checked, function () {
+      $('msg').textContent = 'No coincide.';
+      $('pw').value = '';
+      $('pw').focus();
+    }).then(function () { $('go').disabled = false; });
+  });
+
+  /* A password kept from an earlier visit reopens the document with no prompt;
+     a stale one falls through to the form as if nothing had been stored. */
+  var kept = null, wasLocal = false;
+  try {
+    kept = sessionStorage.getItem(PASS_KEY);
+    if (!kept) { kept = localStorage.getItem(PASS_KEY); wasLocal = !!kept; }
+  } catch (e) {}
+  if (kept) {
+    attempt(kept, wasLocal, function () {
+      try { sessionStorage.removeItem(PASS_KEY); localStorage.removeItem(PASS_KEY); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>
