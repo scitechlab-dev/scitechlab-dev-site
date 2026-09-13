@@ -26,6 +26,14 @@
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
+/* The gate, the top bar and the document are shown and hidden through the
+   `hidden` property, and `.gate` sets `display:grid` a few rules down. An
+   author `display` ALWAYS beats the user-agent's `[hidden]{display:none}` —
+   author declarations outrank the UA sheet whatever the specificity — so
+   without this line the password form stays on screen after a correct
+   password, with the document rendered underneath it, and unlocking looks
+   like it did nothing. This is the rule that makes `hidden` mean hidden. */
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--paper);color:var(--ink);
@@ -426,6 +434,9 @@ td:last-child,th:last-child{padding-right:0}
 
   function open(html) {
     $('docin').innerHTML = html;
+    // Don't leave the typed password sitting in a DOM node once it has done
+    // its job — a form left filled is one more place for it to be read off.
+    $('pw').value = '';
     $('gate').hidden = true;
     $('bar').hidden = false;
     $('doc').hidden = false;
