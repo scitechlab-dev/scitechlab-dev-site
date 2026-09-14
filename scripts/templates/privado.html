@@ -91,6 +91,13 @@ body{
 .bar button:hover{border-color:var(--ink);color:var(--ink)}
 .saved{font-family:var(--mono);font-size:11px;color:var(--accent-2);white-space:nowrap;opacity:0;transition:opacity .3s}
 .saved.on{opacity:1}
+/* Sync state. Unlike .saved this does not fade: knowing that a device is NOT
+   syncing is exactly the thing you need to see at a glance, and an indicator
+   that disappears after a second cannot tell you that. */
+.sy{font-family:var(--mono);font-size:11px;white-space:nowrap;color:var(--ink-faint)}
+.sy.ok{color:var(--accent-2)}
+.sy.err{color:#9a2a2a}
+.sy.off{color:var(--ink-faint)}
 
 /* ---------- document ---------- */
 .doc{background:var(--sheet);border-left:1px solid var(--line);border-right:1px solid var(--line);
@@ -167,6 +174,35 @@ a{color:var(--accent)}
 .ck input:checked + span{color:var(--ink-faint);text-decoration:line-through;text-decoration-color:var(--line-2)}
 .ck span{min-width:0}
 
+/* Per-item note: the button sits in the right-hand column of the row and the
+   drawer spans the full width underneath. That is why the <li> stops being a
+   plain block and becomes a two-column grid — it has to hold three pieces in
+   two rows without the drawer indenting under the checkbox. */
+.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+.ck label{grid-column:1}
+.nt-b{
+  grid-column:2;align-self:center;margin:0 0 0 8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-faint);background:transparent;border:1px solid transparent;
+  padding:3px 6px;cursor:pointer;border-radius:0;opacity:0;transition:opacity .15s;
+}
+.ck li:hover .nt-b,.nt-b:focus-visible,.nt-b.has{opacity:1}
+.nt-b:hover{border-color:var(--line-2);color:var(--ink)}
+.nt-b.has{color:var(--accent);background:#fdf4e3;border-color:#e8d5ac}
+.nt-w{grid-column:1/-1;padding:0 2px 11px 24px}
+.nt-w textarea{
+  width:100%;min-height:44px;resize:vertical;font-family:var(--sans);font-size:13.5px;
+  line-height:1.5;color:var(--ink);background:var(--fill);border:1px solid var(--line);
+  padding:7px 8px;border-radius:0;
+}
+.nt-w textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.nt-w textarea::placeholder{color:#9aa0a8}
+.nt-l{margin:5px 0 0}
+.nt-l a{
+  display:inline-block;margin:0 10px 2px 0;font-family:var(--mono);font-size:11.5px;
+  word-break:break-all;
+}
+
 /* comment box */
 .note{border-top:1px solid var(--line);margin:12px -15px 0;padding:10px 15px 12px;background:var(--fill)}
 .note label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
@@ -231,6 +267,12 @@ td:last-child,th:last-child{padding-right:0}
 }
 @media print{
   .bar,nav,.gate{display:none!important}
+  /* An empty note costs no paper; a written one prints whether it was left
+     open or closed. `.nt-w[hidden]` outranks the global `[hidden]` on
+     specificity, which is what settles a fight between two !important rules. */
+  .nt-b{display:none!important}
+  .nt-w[hidden]{display:block!important}
+  .ck li:not(.has) .nt-w{display:none!important}
   body{background:#fff;font-size:10.5pt}
   .doc{border:0}
   .cols{grid-template-columns:1fr}
@@ -258,7 +300,9 @@ td:last-child,th:last-child{padding-right:0}
       <span class="pct" id="gpct">0 / 0</span>
     </span>
     <span class="saved" id="saved">guardado</span>
+    <span class="sy" id="sy"></span>
     <span class="acts">
+      <button type="button" id="sync" title="Sincronizar ahora con los otros equipos">Sincronizar</button>
       <button type="button" id="exp" title="Descargar el progreso como JSON">Respaldo</button>
       <button type="button" id="imp" title="Restaurar un respaldo">Restaurar</button>
       <button type="button" id="lock" title="Cerrar y olvidar la contraseña">Cerrar</button>
@@ -280,8 +324,23 @@ td:last-child,th:last-child{padding-right:0}
   var STORE = 'stl.bitacora.v1';
   var PASS_KEY = 'stl.bitacora.pw';
 
+  /* Where progress syncs, and how expensive the key derivation is. The count
+     matches the document's own: raise it in one place and the devices stop
+     recognising each other, so it is raised in both or in neither. */
+  var SYNC_URL = '/api/estado';
+  var SYNC_ITER = 310000;
+
   var $ = function (id) { return document.getElementById(id); };
-  var state = { v: 1, ck: {}, nt: {}, ts: null };
+
+  /* v2 adds mt: when each key last changed. It is the whole reason two devices
+     can be merged without losing work — without it the only possible rule is
+     last-writer-wins, which is precisely wrong when one device took a note and
+     the other ticked a box. The stamp is written on UNticking too, because
+     "this was cleared a minute ago" has to be able to beat "this was ticked
+     yesterday". */
+  var state = { v: 2, ck: {}, nt: {}, mt: {}, ts: null };
+
+  function stamp(kind, key) { state.mt[kind + ':' + key] = Date.now(); }
 
   /* ---------- storage, every access guarded ---------- */
   function load() {
@@ -290,7 +349,15 @@ td:last-child,th:last-child{padding-right:0}
       if (!raw) return;
       var o = JSON.parse(raw);
       if (o && typeof o === 'object') {
-        state = { v: 1, ck: o.ck || {}, nt: o.nt || {}, ts: o.ts || null };
+        state = { v: 2, ck: o.ck || {}, nt: o.nt || {}, mt: o.mt || {}, ts: o.ts || null };
+        /* A v1 state carries no stamps. Left at zero, the first merge against a
+           device that does have them would wipe everything here. Sealing them
+           with the migration time, once, lets both sides compete fairly. */
+        if (!o.mt) {
+          var now = Date.now();
+          Object.keys(state.ck).forEach(function (k) { state.mt['c:' + k] = now; });
+          Object.keys(state.nt).forEach(function (k) { state.mt['n:' + k] = now; });
+        }
       }
     } catch (e) {}
   }
@@ -298,6 +365,7 @@ td:last-child,th:last-child{padding-right:0}
     state.ts = new Date().toISOString();
     try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
     flash();
+    pushSoon();
   }
   var flashT;
   function flash() {
@@ -328,6 +396,175 @@ td:last-child,th:last-child{padding-right:0}
         return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, b64(p.ct));
       })
       .then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+
+  /* ---------- sync ----------
+
+     The server stores one opaque blob and nothing else. TWO values come out of
+     the password, under different salts and the same expensive PBKDF2:
+
+       token → travels as a Bearer header and only proves who is calling
+       key   → never leaves the browser and is what encrypts the state
+
+     Keeping them apart is what stops a compromised server from reading the
+     notes: the token buys the ability to write garbage, not to decrypt. These
+     salts are FIXED, unlike the document's random one, because two devices have
+     to arrive at the same value starting from nothing but the password. */
+  var sync = { token: null, key: null, on: false, rev: 0, busy: false };
+
+  function b64out(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s);
+  }
+
+  function syStat(cls, text, title) {
+    var el = $('sy');
+    if (!el) return;
+    el.className = 'sy ' + (cls || '');
+    el.textContent = text || '';
+    el.title = title || '';
+  }
+
+  function derive(password) {
+    var enc = new TextEncoder();
+    var params = function (salt) {
+      return { name: 'PBKDF2', salt: enc.encode(salt), iterations: SYNC_ITER, hash: 'SHA-256' };
+    };
+    return crypto.subtle
+      .importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits', 'deriveKey'])
+      .then(function (base) {
+        return Promise.all([
+          crypto.subtle.deriveBits(params('stl.bitacora.sync.v1'), base, 256),
+          crypto.subtle.deriveKey(
+            params('stl.bitacora.state.v1'), base,
+            { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+          ),
+        ]);
+      })
+      .then(function (r) {
+        sync.token = b64out(new Uint8Array(r[0]));
+        sync.key = r[1];
+      });
+  }
+
+  function seal(obj) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle
+      .encrypt({ name: 'AES-GCM', iv: iv }, sync.key, new TextEncoder().encode(JSON.stringify(obj)))
+      .then(function (ct) { return b64out(iv) + '.' + b64out(new Uint8Array(ct)); });
+  }
+
+  function unseal(blob) {
+    var p = String(blob).split('.');
+    if (p.length !== 2) return Promise.reject(new Error('formato'));
+    return crypto.subtle
+      .decrypt({ name: 'AES-GCM', iv: b64(p[0]) }, sync.key, b64(p[1]))
+      .then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+
+  /* Field by field: for every key present on either side, the side that touched
+     it last wins. Absence is a decision too, which is why a box cleared a minute
+     ago beats the same box ticked days earlier. */
+  function merge(a, b) {
+    var out = { v: 2, ck: {}, nt: {}, mt: {}, ts: null };
+    var keys = {};
+    [a, b].forEach(function (s) {
+      if (!s) return;
+      Object.keys(s.mt || {}).forEach(function (k) { keys[k] = 1; });
+      Object.keys(s.ck || {}).forEach(function (k) { keys['c:' + k] = 1; });
+      Object.keys(s.nt || {}).forEach(function (k) { keys['n:' + k] = 1; });
+    });
+    Object.keys(keys).forEach(function (mk) {
+      var ta = (a && a.mt && a.mt[mk]) || 0;
+      var tb = (b && b.mt && b.mt[mk]) || 0;
+      var win = tb > ta ? b : a;
+      var kind = mk.slice(0, 2), key = mk.slice(2);
+      if (kind === 'c:') {
+        if (win && win.ck && win.ck[key]) out.ck[key] = 1;
+      } else if (win && win.nt && win.nt[key]) {
+        out.nt[key] = win.nt[key];
+      }
+      out.mt[mk] = Math.max(ta, tb);
+    });
+    out.ts = new Date().toISOString();
+    return out;
+  }
+
+  function pull() {
+    if (!sync.key) return Promise.resolve(false);
+    return fetch(SYNC_URL, {
+      headers: { Authorization: 'Bearer ' + sync.token },
+      cache: 'no-store',
+    })
+      .then(function (r) {
+        if (r.status === 401) throw new Error('token');
+        if (r.status === 503) throw new Error('sin configurar');
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(function (rec) {
+        sync.on = true;
+        sync.rev = (rec && rec.rev) || 0;
+        if (!rec || !rec.blob) return false;
+        return unseal(rec.blob).then(function (remote) {
+          var before = JSON.stringify([state.ck, state.nt]);
+          state = merge(state, remote);
+          try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+          hydrate();
+          return JSON.stringify([state.ck, state.nt]) !== before;
+        });
+      });
+  }
+
+  function push() {
+    if (!sync.key || !sync.on) return Promise.resolve();
+    sync.rev += 1;
+    var rev = sync.rev;
+    return seal(state)
+      .then(function (blob) {
+        return fetch(SYNC_URL, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + sync.token,
+          },
+          body: JSON.stringify({ rev: rev, blob: blob }),
+        });
+      })
+      .then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        syStat('ok', 'sincronizado');
+      });
+  }
+
+  var pushT;
+  function pushSoon() {
+    if (!sync.on) return;
+    clearTimeout(pushT);
+    pushT = setTimeout(function () {
+      push().catch(function (e) { syStat('err', 'sin subir', String(e.message || e)); });
+    }, 1500);
+  }
+
+  /* On unlock: pull, merge, then push the merged result back, so a change made
+     on the other device is republished from here instead of being quietly
+     dropped by the next local save. */
+  function syncOpen(password) {
+    syStat('', 'sincronizando…');
+    return derive(password)
+      .then(pull)
+      .then(function (changed) {
+        syStat('ok', changed ? 'fusionado' : 'sincronizado');
+        return push();
+      })
+      .catch(function (e) {
+        var m = String(e.message || e);
+        sync.on = false;
+        if (m === 'token') syStat('err', 'no autorizado', 'El SYNC_KEY del Worker no corresponde a esta contraseña.');
+        else if (m === 'sin configurar') syStat('off', 'solo este equipo', 'La ruta /api/estado no tiene almacenamiento configurado.');
+        else syStat('off', 'solo este equipo', m);
+      });
   }
 
   /* ---------- progress ---------- */
@@ -369,6 +606,34 @@ td:last-child,th:last-child{padding-right:0}
       heads[h].appendChild(pg);
     }
 
+    /* One note per checklist item, built here for the same reason as the
+       meters: the source fragment stays plain markup and nobody has to write
+       171 textareas by hand. The key is derived from the item's own data-k, so
+       a note follows its item through any reordering, and it rides along in
+       Respaldo for free because it lives in the same state.nt map as the
+       module comments. */
+    var items = document.querySelectorAll('#docin .ck li');
+    for (var q = 0; q < items.length; q++) {
+      var li = items[q];
+      if (li.querySelector('.nt-b')) continue;
+      var own = li.querySelector('input[type=checkbox][data-k]');
+      if (!own) continue;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nt-b';
+      btn.textContent = 'nota';
+      btn.setAttribute('aria-expanded', 'false');
+      var wrap = document.createElement('div');
+      wrap.className = 'nt-w';
+      wrap.hidden = true;
+      wrap.innerHTML =
+        '<textarea rows="2" data-n="n.' + own.dataset.k +
+        '" placeholder="Nota, fuente o enlace. Las direcciones se vuelven enlaces al salir."></textarea>' +
+        '<p class="nt-l"></p>';
+      li.appendChild(btn);
+      li.appendChild(wrap);
+    }
+
     var boxes = document.querySelectorAll('#docin input[type=checkbox][data-k]');
     for (var i = 0; i < boxes.length; i++) boxes[i].checked = !!state.ck[boxes[i].dataset.k];
 
@@ -376,8 +641,36 @@ td:last-child,th:last-child{padding-right:0}
     for (var j = 0; j < notes.length; j++) {
       notes[j].value = state.nt[notes[j].dataset.n] || '';
       grow(notes[j]);
+      marks(notes[j]);
     }
     refresh();
+  }
+
+  /* http and https only. The pattern is also the security guard: anything that
+     does not start with one of those two schemes never reaches an href, so a
+     javascript: typed by hand into the drawer stays inert text. */
+  var URLRE = /\bhttps?:\/\/[^\s<>"')\]]+/g;
+  function marks(ta) {
+    var wrap = ta.parentNode;
+    if (!wrap || !wrap.classList || !wrap.classList.contains('nt-w')) return;
+    var li = wrap.parentNode;
+    var btn = li.querySelector('.nt-b');
+    var val = ta.value.trim();
+    if (btn) btn.classList.toggle('has', !!val);
+    li.classList.toggle('has', !!val);
+
+    var out = wrap.querySelector('.nt-l');
+    if (!out) return;
+    out.textContent = '';
+    var found = val.match(URLRE) || [];
+    for (var i = 0; i < found.length; i++) {
+      var a = document.createElement('a');
+      a.href = found[i];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = found[i].length > 54 ? found[i].slice(0, 54) + '…' : found[i];
+      out.appendChild(a);
+    }
   }
 
   var noteT;
@@ -388,6 +681,7 @@ td:last-child,th:last-child{padding-right:0}
       var t = ev.target;
       if (t.type !== 'checkbox' || !t.dataset.k) return;
       if (t.checked) state.ck[t.dataset.k] = 1; else delete state.ck[t.dataset.k];
+      stamp('c', t.dataset.k);
       refresh();
       save();
     });
@@ -396,9 +690,28 @@ td:last-child,th:last-child{padding-right:0}
       var t = ev.target;
       if (t.tagName !== 'TEXTAREA' || !t.dataset.n) return;
       grow(t);
+      marks(t);
       if (t.value.trim()) state.nt[t.dataset.n] = t.value; else delete state.nt[t.dataset.n];
+      stamp('n', t.dataset.n);
       clearTimeout(noteT);
       noteT = setTimeout(save, 500);
+    });
+
+    /* The button is a sibling of the label, not a child of it, so opening a
+       note can never tick the item's own checkbox. */
+    docin.addEventListener('click', function (ev) {
+      var btn = ev.target.closest && ev.target.closest('.nt-b');
+      if (!btn) return;
+      var wrap = btn.parentNode.querySelector('.nt-w');
+      if (!wrap) return;
+      var opening = wrap.hidden;
+      wrap.hidden = !opening;
+      btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (opening) {
+        var ta = wrap.querySelector('textarea');
+        grow(ta);
+        ta.focus();
+      }
     });
 
     $('exp').addEventListener('click', function () {
@@ -420,14 +733,35 @@ td:last-child,th:last-child{padding-right:0}
         if (!o || typeof o !== 'object') return;
         state.ck = o.ck || {};
         state.nt = o.nt || {};
+        /* Restoring a backup is a deliberate act, so it outranks whatever the
+           server holds: everything it brings is stamped with the restore time. */
+        state.mt = {};
+        var restored = Date.now();
+        Object.keys(state.ck).forEach(function (k) { state.mt['c:' + k] = restored; });
+        Object.keys(state.nt).forEach(function (k) { state.mt['n:' + k] = restored; });
         hydrate();
         save();
       });
       ev.target.value = '';
     });
 
+    $('sync').addEventListener('click', function () {
+      if (sync.busy) return;
+      if (!sync.key) { syStat('off', 'solo este equipo'); return; }
+      sync.busy = true;
+      syStat('', 'sincronizando…');
+      pull()
+        .then(function (changed) {
+          syStat('ok', changed ? 'fusionado' : 'sincronizado');
+          return push();
+        })
+        .catch(function (e) { syStat('err', 'falló', String(e.message || e)); })
+        .then(function () { sync.busy = false; });
+    });
+
     $('lock').addEventListener('click', function () {
       try { sessionStorage.removeItem(PASS_KEY); localStorage.removeItem(PASS_KEY); } catch (e) {}
+      sync.token = null; sync.key = null; sync.on = false;
       location.reload();
     });
   }
@@ -452,6 +786,10 @@ td:last-child,th:last-child{padding-right:0}
       function (html) {
         try { (remember ? localStorage : sessionStorage).setItem(PASS_KEY, pw); } catch (e) {}
         open(html);
+        /* Deliberately outside the unlock chain: if the network is down or the
+           Worker never answers, the document is already open and usable and the
+           only consequence is the indicator reading "solo este equipo". */
+        syncOpen(pw);
       },
       function () { if (onFail) onFail(); }
     );

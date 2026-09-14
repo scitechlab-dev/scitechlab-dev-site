@@ -121,7 +121,10 @@ Three details worth knowing before touching it:
 - **`data-k` is the database.** Progress lives in the reader's `localStorage`,
   keyed by the `data-k` on each checkbox and the `data-n` on each comment box.
   Reword an item freely; change its key and whatever was ticked is orphaned.
-  Retire a dead key rather than reusing it for something else.
+  Retire a dead key rather than reusing it for something else. Every checklist
+  item also gets its own note drawer, built by the template rather than written
+  into the source, under the key `n.<data-k>` — so the fragment stays plain
+  markup and a note follows its item through any reordering.
 - **It needs a secure context.** `crypto.subtle` does not exist on `file://`,
   so opening `dist/bitacora.html` straight off disk shows "Requiere https (o
   localhost)" rather than a password prompt. Preview it with `npx wrangler dev`.
@@ -131,9 +134,56 @@ Three details worth knowing before touching it:
   absent from `sitemap.xml`, and carries `X-Robots-Tag` and `Cache-Control:
   no-store` from `_headers`.
 
-Progress is per browser and per device, and clearing site data clears it. The
-Respaldo button in the top bar downloads it as JSON and Restaurar reads it back;
-that is the whole backup story, on purpose — there is no back end.
+### Syncing progress across devices
+
+The document is static; its *progress* is not. `worker/index.js` adds exactly
+one dynamic route, `/api/estado`, backed by a KV namespace. Everything else is
+still served straight from the assets binding without the Worker running.
+
+The point of the design is that **the server cannot read anything it stores**.
+Two values are derived from the document password, under different salts:
+
+| Derived | Where it goes | What it can do |
+| --- | --- | --- |
+| sync token | `Authorization: Bearer`, and Cloudflare holds a copy as `SYNC_KEY` | prove who is calling, write bytes |
+| state key | never leaves the browser | encrypt and decrypt the progress |
+
+So the blob in KV is AES-256-GCM ciphertext. Losing the token, or the whole KV
+namespace, exposes no notes. Keep those two derivations in sync between
+`scripts/sync-token.mjs` and `scripts/templates/privado.html`: same salt, same
+iteration count, or every device reports "no autorizado".
+
+Setting it up is three commands, once:
+
+```bash
+npx wrangler kv namespace create BITACORA   # paste the id into wrangler.jsonc
+npm run sync-token                          # derives SYNC_KEY from the password
+npx wrangler secret put SYNC_KEY            # paste it in; never commit it
+```
+
+**Until the namespace id is in `wrangler.jsonc`, `wrangler deploy` fails** — and
+so does the Workers Build on push. The placeholder there is deliberate, so that
+a half-configured deploy breaks loudly instead of shipping a broken endpoint.
+
+For local work, `npm run sync-token -- --dev-vars` writes `.dev.vars` (ignored
+by git) and `npx wrangler dev` then runs the whole thing against a local KV.
+
+Two devices are reconciled by **merging, not by last-writer-wins**. The state
+carries an `mt` map of when each key last changed, and the merge takes the
+newer side key by key — so ticking a box on one device and writing a note on the
+other keeps both, and clearing a box beats a stale tick. Absence is a decision
+too, which is why the stamp is written on unticking as well.
+
+If the endpoint is unreachable, unconfigured, or the token does not match, the
+document still opens and still saves locally; the only symptom is the indicator
+in the top bar reading "solo este equipo". Sync is an addition to the local
+store, never a dependency of it.
+
+Changing the document password changes the sync token with it, so
+`wrangler secret put SYNC_KEY` has to be run again or the devices stop talking.
+
+Respaldo and Restaurar stay as the offline backup, and Restaurar deliberately
+outranks the server: everything it brings is stamped with the restore time.
 
 ## Editing content
 

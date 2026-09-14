@@ -7,16 +7,42 @@
     "enabled": true
   },
 
-  // The site is static, so the Worker has no "main" — it only serves assets.
-  //
+  // The site is static except for ONE route: /api/estado, which stores the
+  // bitácora's progress so the checkboxes and per-item notes survive moving
+  // between devices. Everything else is served straight from the assets
+  // binding without the Worker running at all — assets win over the Worker for
+  // any path that matches a file, so this costs nothing on the static pages.
+  "main": "worker/index.js",
+
   // This MUST stay pointed at dist/, never at ".". dist/ is assembled by the
   // build from an explicit allowlist, so only real pages reach the public.
   // Pointing it at the repo root is what previously served /.git/config —
   // Workers static assets exclude nothing by default, and .assetsignore did not
   // filter anything when tested against wrangler 4.103.
+  //
+  // The binding is what lets the Worker hand a request back to the static
+  // assets when it is not /api/estado.
   "assets": {
-    "directory": "dist"
+    "directory": "dist",
+    "binding": "ASSETS"
   },
+
+  // Where the encrypted progress blob lives. The Worker cannot read it: the
+  // browser seals it with AES-256-GCM under a key derived from the document's
+  // own password, and only the ciphertext is ever sent. Create the namespace
+  // once and paste its id here:
+  //
+  //   npx wrangler kv namespace create BITACORA
+  //
+  // The password-derived sync token goes in as a secret, never in this file:
+  //
+  //   npx wrangler secret put SYNC_KEY
+  "kv_namespaces": [
+    {
+      "binding": "BITACORA",
+      "id": "PENDIENTE_PEGAR_EL_ID_DE_KV"
+    }
+  ],
 
   // Runs before the assets are read, so pushing a markdown file to content/ is
   // all it takes to publish an article. Verified: wrangler does run this for

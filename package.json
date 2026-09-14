@@ -6,7 +6,8 @@
   "description": "Static personal site. The only build step turns content/*.md into articles/*.html.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "privado": "node scripts/privado.mjs"
+    "privado": "node scripts/privado.mjs",
+    "sync-token": "node scripts/sync-token.mjs"
   },
   "dependencies": {
     "js-yaml": "^5.3.0",
