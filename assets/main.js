@@ -88,3 +88,20 @@ if (copyBtn && navigator.clipboard) {
     }).catch(() => { /* clipboard blocked; the mailto link still works */ });
   });
 }
+
+// ---- Side column: mark the section in view ----
+// Home page only. Sets aria-current on the matching side-nav link so the
+// reader always sees where they are; without JS the links simply work.
+const sideLinks = document.querySelectorAll('.side-nav a[href^="#"]');
+if (sideLinks.length && 'IntersectionObserver' in window) {
+  const byId = new Map();
+  sideLinks.forEach(a => byId.set(a.getAttribute('href').slice(1), a));
+  const spy = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      sideLinks.forEach(a => a.removeAttribute('aria-current'));
+      byId.get(e.target.id)?.setAttribute('aria-current', 'true');
+    }
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+}

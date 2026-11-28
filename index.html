@@ -7,6 +7,17 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=7" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=7" />
 <title>&#160;</title>
+<script>
+/* Decide before first paint whether the intro plays: once per session, never
+   with reduced motion. Storage can throw (private mode); then it just plays. */
+(function () {
+  try {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (sessionStorage.getItem('intro-seen')) return;
+  } catch (e) {}
+  document.documentElement.classList.add('intro');
+})();
+</script>
 <meta name="description" content="Josué Aldana-Aguilar, Electrical Engineer. Electricity market analyst building data-driven tools for smart grids: power systems, SCADA/OT, optimization and applied AI." />
 <link rel="canonical" href="https://jaldana.io/" />
 <meta name="author" content="Josué Romeo Aldana Aguilar" />
@@ -19,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=25" />
+<link rel="stylesheet" href="assets/style.css?v=26" />
 <style>
 /* ============ SIGNAL-CHAIN DIAGRAM (animated) ============
    Self-contained on purpose: every selector is scoped under .hd, and
@@ -31,16 +42,16 @@
    breaker 52 closes, recloser 79 rings, a dot travels down to the CT
    tap, the IED LED blinks, the RTU antenna emits, telemetry flows to
    the SCADA panel, the curve draws and the threshold marker pops. */
-.signal-diagram{ background:#f7f8f9; padding:2.4rem 0; overflow:hidden; }
+.signal-diagram{ background:#eef2f8; padding:2rem 0; overflow:hidden; border-top:1px solid #d5dce8; border-bottom:1px solid #d5dce8; }
 .signal-diagram .hd{
   --hd-struct:#b4b9c2;
   --hd-label:#565a63;
   --hd-cap:#6e737e;
-  --hd-bg:#f7f8f9;
+  --hd-bg:#eef2f8;
   --hd-power:#8a5200;
   --hd-data:#0e7490;
   display:block;
-  width:min(1200px,94vw);
+  width:min(1200px,94%);
   margin-inline:auto;
 }
 .hd path,.hd line{fill:none;stroke-linecap:round}
@@ -64,8 +75,11 @@
 .hd .hd-thresh{stroke:#a6abb5;stroke-width:1;stroke-dasharray:4 6}
 .hd .hd-curve{stroke:var(--hd-data);stroke-width:2}
 .hd .hd-marker{fill:var(--hd-data);opacity:0;transform-box:fill-box;transform-origin:center;animation:hd-pop .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:3.3s}
-.hd .hd-labels text{fill:var(--hd-label);font:11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.05em}
-.hd .hd-labels .hd-cap{font-size:10px;letter-spacing:.18em;fill:var(--hd-cap)}
+.hd .hd-labels text{fill:var(--hd-label);font:14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.05em}
+.hd .hd-labels .hd-cap{font-size:12.5px;letter-spacing:.16em;fill:var(--hd-cap)}
+.hd .hd-check{stroke:var(--hd-data);stroke-width:2.2;stroke-linejoin:round}
+.hd .hd-flow-2{animation-delay:4.1s,4.1s}
+.hd .hd-marker-2{fill:var(--hd-power);animation-delay:5s}
 .hd *{animation-play-state:paused}
 .hd.play *{animation-play-state:running}
 @keyframes hd-draw{to{stroke-dashoffset:0}}
@@ -88,73 +102,95 @@
 @media (max-width:640px){ .signal-diagram{padding:1.6rem 0} }
 </style>
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<!-- The whole page is one drawing sheet: a bordered plate on grey paper.
-     The border and the paper margin are dropped below 720px, where a frame is
-     only wasted width. -->
-<div class="sheet">
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top">Josué Aldana-Aguilar</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#work">Projects</a>
-      <a class="nav-opt" href="#experience">Experience</a>
-      <a href="#publications">Papers</a>
-      <a class="nav-opt" href="#writing">Writing</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<body class="home">
+<!-- ============ INTRO ============
+     Shown once per browser session, only when the head script added .intro to
+     <html> (so never without JS, and never with reduced motion). The name
+     builds letter by letter, the degree fades in under it, then the sheet
+     fades out. Click or any key skips it. Purely decorative: aria-hidden. -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <p class="intro-name"><span style="--i:0">J</span><span style="--i:1">o</span><span style="--i:2">s</span><span style="--i:3">u</span><span style="--i:4">é</span><span class="sp" style="--i:5"> </span><span style="--i:6">A</span><span style="--i:7">l</span><span style="--i:8">d</span><span style="--i:9">a</span><span style="--i:10">n</span><span style="--i:11">a</span><span style="--i:12">-</span><span style="--i:13">A</span><span style="--i:14">g</span><span style="--i:15">u</span><span style="--i:16">i</span><span style="--i:17">l</span><span style="--i:18">a</span><span style="--i:19">r</span></p>
+    <p class="intro-sub" style="animation-delay: 1800ms">B.Sc. in Electrical Engineering</p>
   </div>
-  <!-- Scroll progress rides the header's bottom rule, so it stays glued to it
-       whether the header is stuck to the viewport or still on the paper. -->
-  <div class="scroll-line" aria-hidden="true"><span id="scroll-bar"></span></div>
-</header>
+</div>
 
-<main id="main">
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="top">
-    <div class="wrap hero-inner">
-      <div class="hero-text">
-        <p class="eyebrow">Electrical Engineer · Smart Grids · Applied AI</p>
-        <h1 class="hero-title">Building<br>data-driven tools<br>for energy utilities</h1>
+<a class="skip-link" href="#main">Skip to content</a>
 
-        <dl class="now">
-          <div class="now-item">
-            <dt>Now</dt>
-            <dd>Electricity Market Analyst, Unidad de Transacciones</dd>
-          </div>
-          <div class="now-item">
-            <dt>Studying</dt>
-            <dd>MSc Data Science, UOC</dd>
-          </div>
-          <div class="now-item">
-            <dt>Published</dt>
-            <dd><a href="#publications">8 peer-reviewed papers</a></dd>
-          </div>
-        </dl>
+<!-- Two columns: a fixed navy column carries identity, navigation and contact,
+     so the content column never needs a hero or a contact section of its own.
+     Below 900px the column becomes the top of the page. -->
+<div class="layout">
 
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work">View projects</a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
-        </div>
+<aside class="side" aria-label="Profile">
+  <div class="side-inner">
+    <div class="side-id">
+      <span class="photo-frame side-photo">
+        <img src="assets/portrait.jpg?v=2" alt="Josué Aldana-Aguilar" width="300" height="300" />
+      </span>
+      <div>
+        <p class="side-name">Josué Aldana-Aguilar</p>
+        <p class="side-role">Electrical Engineer · Smart Grids · Applied AI</p>
       </div>
+    </div>
 
-      <!-- Portrait over a title block — the same corner a real drawing puts
-           its provenance in: who drew it, which sheet, where, what timezone.
-           This is the one piece of chrome on the page that is purely of the
-           trade, and it is what makes the sheet read as a sheet. -->
-      <figure class="hero-photo">
-        <span class="photo-frame">
-          <img src="assets/portrait.jpg?v=2" alt="Josué Aldana-Aguilar" width="300" height="300" />
-        </span>
-        <dl class="titleblock">
-          <div class="tb-cell"><dt>Drawn by</dt><dd>J. ALDANA</dd></div>
-          <div class="tb-cell"><dt>Sheet</dt><dd>01 / 01</dd></div>
-          <div class="tb-cell"><dt>Location</dt><dd>SAN SALVADOR</dd></div>
-          <div class="tb-cell"><dt>UTC</dt><dd>&#8722;06:00</dd></div>
-        </dl>
-      </figure>
+    <dl class="side-now">
+      <div><dt>Now</dt><dd>Electricity Market Analyst, Unidad de Transacciones</dd></div>
+      <div><dt>Also</dt><dd>Validating distributors' network models for the retail market</dd></div>
+      <div><dt>Studying</dt><dd>MSc Data Science, UOC</dd></div>
+    </dl>
+
+    <nav class="side-nav" aria-label="Sections">
+      <a href="#work"><span>01</span>Projects</a>
+      <a href="#experience"><span>02</span>Experience</a>
+      <a href="#publications"><span>03</span>Research</a>
+      <a href="#writing"><span>04</span>Blog &amp; News</a>
+    </nav>
+
+    <div class="side-contact" id="contact">
+      <a class="side-mail" href="mailto:jaldana.aguilar@ieee.org">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+        <span>jaldana.aguilar@ieee.org</span>
+      </a>
+      <ul class="social">
+        <li><a href="https://linkedin.com/in/scitechlab" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+        </a></li>
+        <li><a href="https://github.com/scitechlab-dev" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+        </a></li>
+        <li><a href="https://scholar.google.com/citations?user=0HbWf_4AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" /></svg>
+        </a></li>
+        <li><a href="https://orcid.org/0000-0002-7686-5065" target="_blank" rel="noopener" aria-label="ORCID">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" /></svg>
+        </a></li>
+      </ul>
+      <a class="side-cv" href="assets/cv-josue-aldana.pdf" target="_blank" rel="noopener">Download CV <span>PDF · ES</span></a>
+    </div>
+
+    <dl class="titleblock side-tb">
+      <div class="tb-cell"><dt>Drawn by</dt><dd>J. ALDANA</dd></div>
+      <div class="tb-cell"><dt>Sheet</dt><dd>01 / 01</dd></div>
+      <div class="tb-cell"><dt>Location</dt><dd>SAN SALVADOR</dd></div>
+      <div class="tb-cell"><dt>UTC</dt><dd>&#8722;06:00</dd></div>
+    </dl>
+  </div>
+</aside>
+
+<div class="content">
+<main id="main">
+  <!-- ============ LEAD ============ -->
+  <section class="lead" id="top">
+    <div class="wrap">
+      <h1 class="lead-title">Building data-driven tools for energy utilities</h1>
+      <p class="statement">
+        I work where the <em>electricity market</em> meets the grid: fuel and
+        variable-cost data for the wholesale market, and validation of the
+        distributors' network models as El Salvador opens its
+        <em>retail market</em> for distributed generation. Before that, SCADA
+        telemetry and switching decisions on a live distribution system.
+      </p>
     </div>
   </section>
 
@@ -165,13 +201,15 @@
        closes amber, recloser 79 rings, a teal dot travels down to the CT
        tap, the IED LED blinks, the RTU antenna emits, telemetry flows to
        the SCADA panel, and the curve draws with its threshold marker.
-       Fully self-contained (see the <style> block in <head>): doesn't
+       A second row carries the market side: the distributor's network
+       model is checked, then feeds a merit-order curve that clears at the
+       demand line. Fully self-contained (see the <style> block in <head>): doesn't
        depend on assets/style.css, so it can't break anything else on the
        page. prefers-reduced-motion shows the end state with no motion. -->
   <div class="signal-diagram">
-    <svg class="hd" viewBox="0 0 1200 260" role="img" aria-labelledby="hd-title hd-desc" xmlns="http://www.w3.org/2000/svg">
+    <svg class="hd" viewBox="0 0 1200 410" role="img" aria-labelledby="hd-title hd-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="hd-title">Single-line diagram of a distribution feeder with telemetry</title>
-      <desc id="hd-desc">The bus energizes the feeder through breaker 52 and recloser 79. A current transformer feeds an IED that reports to an RTU; the RTU sends telemetry to a SCADA panel where the curve crosses a threshold.</desc>
+      <desc id="hd-desc">The bus energizes the feeder through breaker 52 and recloser 79. A current transformer feeds an IED that reports to an RTU; the RTU sends telemetry to a SCADA panel where the curve crosses a threshold. Below, the distributor's network model is validated and feeds the market, where a merit-order supply curve meets demand at the clearing price.</desc>
 
       <!-- ZONE 1 · PRIMARY SYSTEM -->
       <path class="hd-struct hd-draw" pathLength="1" d="M60 55 V125" style="--d:.05s" />
@@ -217,6 +255,24 @@
       <path class="hd-curve hd-draw" pathLength="1" d="M950 195 C1000 185 1030 200 1060 175 S1105 132 1125 126" style="--d:2.6s" />
       <circle class="hd-marker" cx="1092" cy="150" r="4" />
 
+      <!-- ZONE 4 · validation, then the market (second row) -->
+      <path class="hd-ctrl hd-fade" d="M360 151 V320 H520" style="--d:3.3s" />
+      <path class="hd-travel" pathLength="1" d="M360 151 V320 H520" style="--d:3.45s" />
+      <g><title>Distributor network model</title>
+        <rect class="hd-box" x="520" y="300" width="90" height="40" />
+      </g>
+      <path class="hd-ctrl hd-fade" d="M610 320 H660" style="--d:3.8s" />
+      <path class="hd-travel" pathLength="1" d="M610 320 H660" style="--d:3.95s" />
+      <g><title>Data validation</title>
+        <rect class="hd-box" x="660" y="300" width="90" height="40" />
+        <path class="hd-check hd-draw" pathLength="1" d="M729 320 l5 6 l10 -12" style="--d:4.1s" />
+      </g>
+      <path class="hd-flow hd-flow-2" d="M750 320 H935" />
+      <path class="hd-struct hd-draw" pathLength="1" d="M940 270 V370 H1140" style="--d:4.2s" />
+      <path class="hd-curve hd-draw" pathLength="1" d="M950 362 H990 V350 H1030 V336 H1068 V318 H1104 V294 H1134" style="--d:4.4s" />
+      <line class="hd-thresh hd-fade" x1="1086" y1="276" x2="1086" y2="370" style="--d:4.8s" />
+      <circle class="hd-marker hd-marker-2" cx="1086" cy="318" r="4" />
+
       <g class="hd-labels" aria-hidden="true">
         <text x="50" y="45">BUS</text>
         <text x="162" y="68">52</text>
@@ -229,30 +285,16 @@
         <text class="hd-cap" x="60" y="245">PRIMARY SYSTEM</text>
         <text class="hd-cap" x="470" y="245">PROTECTION &amp; TELEMETRY</text>
         <text class="hd-cap" x="940" y="245">DATA &amp; DECISION</text>
+        <text x="546" y="324">MODEL</text>
+        <text x="669" y="324">CHECK</text>
+        <text x="952" y="290">MARKET</text>
+        <text x="1094" y="290">P</text>
+        <text class="hd-cap" x="470" y="395">MODEL VALIDATION</text>
+        <text class="hd-cap" x="940" y="395">WHOLESALE &amp; RETAIL MARKET</text>
       </g>
     </svg>
     <noscript><style>.hd *{animation-play-state:running !important}</style></noscript>
   </div>
-
-  <!-- ============ STATEMENT ============ -->
-  <section class="statement-sec">
-    <div class="band">
-      <div class="wrap band-inner">
-        <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label">What I do</h2>
-      </div>
-    </div>
-
-    <div class="wrap statement-inner">
-      <p class="statement">
-        I work where the <em>electricity market</em> meets the grid: fuel and
-        variable-cost data for the wholesale market today, SCADA telemetry and
-        <em>switching decisions</em> on a live distribution system before that.
-        I build the tooling that turns that data into something an operator can
-        act on.
-      </p>
-    </div>
-  </section>
 
   <!-- ============ PROJECTS ============
        One grid, no domain split: each project is meant to show electrical
@@ -264,7 +306,7 @@
     <div class="band">
       <div class="wrap band-inner">
         <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label">Projects</h2>
+        <h2 class="band-label"><span class="band-num">01</span>Projects</h2>
       </div>
     </div>
 
@@ -426,7 +468,7 @@
     <div class="band">
       <div class="wrap band-inner">
         <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label">Experience</h2>
+        <h2 class="band-label"><span class="band-num">02</span>Experience</h2>
       </div>
     </div>
 
@@ -451,6 +493,7 @@
               <li>Validation of fuel inventories and prices declared by the thermal plants operating in the wholesale market.</li>
               <li>Development of the indexation procedure for non-fuel variable costs of wholesale market participants.</li>
               <li>Data analysis and projections of primary-resource performance over time, following operational planning, to meet national demand.</li>
+              <li>Validation of the distribution companies' electrical network models for the start of the retail market (distributed generation).</li>
             </ul>
           </article>
 
@@ -530,7 +573,7 @@
     <div class="band">
       <div class="wrap band-inner">
         <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label">Publications</h2>
+        <h2 class="band-label"><span class="band-num">03</span>Research</h2>
       </div>
     </div>
 
@@ -614,13 +657,13 @@
     <div class="band">
       <div class="wrap band-inner">
         <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label">Writing</h2>
+        <h2 class="band-label"><span class="band-num">04</span>Blog &amp; News</h2>
       </div>
     </div>
 
     <div class="wrap writing-body">
       <div class="writing-head">
-        <h3 class="writing-title">Articles</h3>
+        <h3 class="writing-title">Latest posts</h3>
         <p class="section-sub">Short technical pieces and analysis. </p>
       </div>
 
@@ -630,58 +673,6 @@
     </div>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="section sec-flush" id="contact">
-    <div class="band">
-      <div class="wrap band-inner">
-        <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label">Contact</h2>
-      </div>
-    </div>
-
-    <!-- Full-bleed close. Same dot grid and amber glow as the hero, mirrored to
-         the opposite corner, so the page ends on the texture it opened on
-         instead of trailing off into a list of links. -->
-    <div class="contact-body">
-      <div class="wrap contact-grid">
-        <div class="contact-lede">
-          <p class="avail"><span class="avail-dot" aria-hidden="true"></span>Open to collaboration</p>
-          <h3 class="contact-title">Get in touch</h3>
-          <p class="section-sub">Smart grids, grid operations and applied AI.</p>
-          <p class="contact-meta">San Salvador · UTC−6</p>
-        </div>
-
-        <div class="contact-actions">
-          <!-- Email is the one action that matters here, so it gets a panel of
-               its own rather than a fourth row in the link list. -->
-          <div class="mail">
-            <a class="mail-link" href="mailto:jaldana.aguilar@ieee.org">
-              <span class="cc-k">Email</span>
-              <span class="mail-addr">jaldana.aguilar@ieee.org</span>
-              <span class="mail-go">Write to me <span aria-hidden="true">→</span></span>
-            </a>
-            <button class="mail-copy" type="button" hidden aria-live="polite"
-                    data-copy="jaldana.aguilar@ieee.org">Copy</button>
-          </div>
-
-          <ul class="contact-links">
-            <li><a href="https://linkedin.com/in/scitechlab" target="_blank" rel="noopener">
-              <span class="cc-k">LinkedIn</span><span class="cc-v">scitechlab</span>
-            </a></li>
-            <li><a href="https://github.com/scitechlab-dev" target="_blank" rel="noopener">
-              <span class="cc-k">GitHub</span><span class="cc-v">@scitechlab-dev</span>
-            </a></li>
-            <li><a href="https://scholar.google.com/citations?user=0HbWf_4AAAAJ&amp;hl=en" target="_blank" rel="noopener">
-              <span class="cc-k">Scholar</span><span class="cc-v">Google Scholar</span>
-            </a></li>
-            <li><a href="https://orcid.org/0000-0002-7686-5065" target="_blank" rel="noopener">
-              <span class="cc-k">ORCID</span><span class="cc-v">0000-0002-7686-5065</span>
-            </a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="site-footer">
@@ -696,9 +687,30 @@
   </div>
 </footer>
 
-</div><!-- /.sheet -->
+</div><!-- /.content -->
+</div><!-- /.layout -->
 
-<script src="assets/main.js?v=10"></script>
+<script src="assets/main.js?v=11"></script>
+<script>
+/* Ends the intro: hold the finished name for a second, fade, then hand the
+   page back. A click or a key skips straight to the fade. */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('intro')) return;
+  var letters = document.querySelectorAll('.intro-name span').length;
+  var total = 500 + letters * 60 + 400 + 1000;
+  var done = false;
+  function end() {
+    if (done) return; done = true;
+    root.classList.add('intro-out');
+    setTimeout(function () { root.classList.remove('intro', 'intro-out'); }, 450);
+    try { sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
+  }
+  setTimeout(end, total);
+  document.getElementById('intro').addEventListener('click', end);
+  addEventListener('keydown', end, { once: true });
+})();
+</script>
 <script>
 /* Plays the signal-chain diagram once, the first time it enters the
    viewport. Kept separate from assets/main.js on purpose. */

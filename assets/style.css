@@ -39,6 +39,15 @@
   --accent-mark: #f0a500;   /* signal amber, mark weight — fills and glows */
   --accent-2:    #0e7490;   /* measurement teal */
   --live:        var(--accent-2);   /* ongoing state reads as measured state */
+  /* Navy: the structural colour of the home page (side column, section
+     bands). Never behind body copy on white; text on it is white or the two
+     tints below, both ≥ 6.5:1 on --navy. */
+  --navy:        #14284B;
+  --navy-2:      #1d3561;   /* hover / pressed on navy */
+  --navy-line:   #2f4777;   /* hairlines drawn on navy */
+  --on-navy:     #ffffff;
+  --on-navy-dim: #c5cede;
+  --on-navy-faint: #9fb0cc;
 
   /* Channel triplets for the same colors. Everything that needs an accent at
      partial alpha goes through these, so retheming the site means editing
@@ -1294,4 +1303,141 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 
 @media (max-width: 560px) {
   .post-toc ol { columns: 1; }
+}
+
+
+/* ============================================================
+   HOME LAYOUT (body.home): navy side column + content column.
+   Article pages keep the sheet and header above; nothing here
+   reaches them because every rule is scoped under .home.
+   ============================================================ */
+.home { --header-h: 0px; background: var(--bg-2); }
+.layout { display: flex; align-items: flex-start; min-height: 100vh; }
+
+/* ---------- side column ---------- */
+.side {
+  flex: 0 0 320px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--navy); color: var(--on-navy);
+}
+.side-inner {
+  min-height: 100%; box-sizing: border-box; padding: 34px 28px 26px;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.side-id { display: flex; flex-direction: column; gap: 18px; }
+.side-photo { margin: 7px 0 0 7px; }
+.side-photo img {
+  display: block; width: 116px; height: 116px; object-fit: cover;
+  filter: grayscale(1) contrast(1.05); background: var(--navy-2);
+}
+.side-name { margin: 0; font-size: 1.32rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; }
+.side-role {
+  margin: 6px 0 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--on-navy-faint); line-height: 1.6;
+}
+.side-now { margin: 0; display: flex; flex-direction: column; gap: 11px; }
+.side-now dt {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--on-navy-faint);
+}
+.side-now dd { margin: 2px 0 0; font-size: 0.88rem; line-height: 1.45; color: var(--on-navy); }
+
+.side-nav { display: flex; flex-direction: column; border-top: 1px solid var(--navy-line); }
+.side-nav a {
+  display: flex; align-items: baseline; gap: 14px; padding: 10px 0;
+  border-bottom: 1px solid var(--navy-line);
+  font-size: 0.92rem; color: var(--on-navy-dim); transition: color 0.2s ease;
+}
+.side-nav a span { font-family: var(--mono); font-size: 11px; color: var(--on-navy-faint); }
+.side-nav a:hover, .side-nav a[aria-current="true"] { color: var(--on-navy); }
+.side-nav a[aria-current="true"] span { color: var(--accent-mark); }
+
+.side-contact { display: flex; flex-direction: column; gap: 14px; margin-top: auto; }
+.side-mail {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 12px; color: var(--on-navy);
+  min-height: 32px;
+}
+.side-mail svg { width: 18px; height: 18px; flex: 0 0 auto; color: var(--on-navy-dim); }
+.side-mail:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.social { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.social a {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 1px solid var(--navy-line);
+  color: var(--on-navy-dim); transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.social a:hover { color: var(--on-navy); border-color: var(--on-navy-faint); background: var(--navy-2); }
+.social svg { width: 18px; height: 18px; fill: currentColor; }
+.side-cv {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px; padding: 0 14px; border: 1px solid var(--on-navy-dim);
+  font-size: 0.9rem; color: var(--on-navy); transition: background 0.2s ease;
+}
+.side-cv span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--on-navy-faint); }
+.side-cv:hover { background: var(--navy-2); }
+
+/* the title block, re-inked for navy */
+.side-tb { margin-top: 0; border-color: var(--navy-line); }
+.side-tb .tb-cell { border-color: var(--navy-line); padding: 7px 10px; }
+.side-tb .tb-cell dt { color: var(--on-navy-faint); }
+.side-tb .tb-cell dd { color: var(--on-navy); font-size: 11px; }
+
+/* ---------- content column ---------- */
+.content { flex: 1 1 auto; min-width: 0; }
+.lead { padding-block: 52px 40px; }
+.lead-title {
+  margin: 0 0 22px; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.06;
+  letter-spacing: -0.025em; font-weight: 700; max-width: 18ch;
+}
+.lead .statement { font-size: clamp(1.05rem, 1.6vw, 1.32rem); max-width: 56ch; color: var(--ink-dim); }
+.lead .statement em { color: var(--ink); }
+
+/* section bands go navy on the home page: the only strong colour in the
+   content column, so each section start is unmistakable */
+.home .band { background: var(--navy); border-top-color: var(--navy); border-bottom-color: var(--navy); }
+.home .band-label { color: var(--on-navy); }
+.band-num { color: var(--on-navy-faint); margin-right: 12px; }
+
+.home .site-footer { background: var(--bg-3); }
+
+/* ---------- intro ---------- */
+#intro { display: none; }
+.intro #intro {
+  display: flex; position: fixed; inset: 0; z-index: 1000;
+  align-items: center; justify-content: center; padding: 24px;
+  background: var(--bg-2); transition: opacity 0.45s ease; cursor: pointer;
+}
+.intro body { overflow: hidden; }
+.intro-out #intro { opacity: 0; }
+.intro-inner { text-align: center; }
+.intro-name {
+  margin: 0; font-weight: 600; color: var(--navy);
+  font-size: clamp(1.8rem, 5.4vw, 3.6rem); letter-spacing: 0.03em; line-height: 1.15;
+}
+.intro-name span {
+  display: inline-block; opacity: 0; transform: translateX(5px);
+  animation: intro-letter 0.26s ease-in forwards;
+  animation-delay: calc(500ms + var(--i) * 60ms);
+}
+.intro-name .sp { width: 0.32em; }
+.intro-sub {
+  margin: 14px 0 0; opacity: 0;
+  font-family: var(--mono); font-size: clamp(11px, 1.4vw, 13px);
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-dim);
+  animation: intro-fade 0.3s ease-in forwards;
+}
+@keyframes intro-letter { to { opacity: 1; transform: none; } }
+@keyframes intro-fade { to { opacity: 1; } }
+
+/* ---------- home, narrow screens: the column becomes the page top ---------- */
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .side { position: static; height: auto; overflow: visible; }
+  .side-inner { padding: 28px var(--pad) 24px; gap: 20px; }
+  .side-id { flex-direction: row; align-items: center; gap: 18px; }
+  .side-photo img { width: 92px; height: 92px; }
+  .side-nav { flex-direction: row; flex-wrap: wrap; border-top: none; gap: 0 18px; }
+  .side-nav a { border-bottom: none; padding: 8px 0; }
+  .side-contact { margin-top: 0; }
+  .side-tb { display: none; }
+  .lead { padding-block: 40px 32px; }
 }
