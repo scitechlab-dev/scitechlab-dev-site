@@ -22,7 +22,7 @@
 <link rel="canonical" href="https://jaldana.io/" />
 <meta name="author" content="Josué Romeo Aldana Aguilar" />
 <meta property="og:title" content="Josué Aldana-Aguilar · Electrical Engineer" />
-<meta property="og:description" content="Building data-driven tools for energy utilities: power systems, SCADA/OT, optimization and applied AI." />
+<meta property="og:description" content="Building data-driven tools for energy systems: power systems, electricity markets, optimization and applied AI." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jaldana.io/" />
 <meta property="og:image" content="https://jaldana.io/assets/share.png" />
@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=26" />
+<link rel="stylesheet" href="assets/style.css?v=27" />
 <style>
 /* ============ SIGNAL-CHAIN DIAGRAM (animated) ============
    Self-contained on purpose: every selector is scoped under .hd, and
@@ -77,9 +77,6 @@
 .hd .hd-marker{fill:var(--hd-data);opacity:0;transform-box:fill-box;transform-origin:center;animation:hd-pop .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:3.3s}
 .hd .hd-labels text{fill:var(--hd-label);font:14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.05em}
 .hd .hd-labels .hd-cap{font-size:12.5px;letter-spacing:.16em;fill:var(--hd-cap)}
-.hd .hd-check{stroke:var(--hd-data);stroke-width:2.2;stroke-linejoin:round}
-.hd .hd-flow-2{animation-delay:4.1s,4.1s}
-.hd .hd-marker-2{fill:var(--hd-power);animation-delay:5s}
 .hd *{animation-play-state:paused}
 .hd.play *{animation-play-state:running}
 @keyframes hd-draw{to{stroke-dashoffset:0}}
@@ -125,13 +122,8 @@
 <aside class="side" aria-label="Profile">
   <div class="side-inner">
     <div class="side-id">
-      <span class="photo-frame side-photo">
-        <img src="assets/portrait.jpg?v=2" alt="Josué Aldana-Aguilar" width="300" height="300" />
-      </span>
-      <div>
-        <p class="side-name">Josué Aldana-Aguilar</p>
-        <p class="side-role">Electrical Engineer · Smart Grids · Applied AI</p>
-      </div>
+      <p class="side-name">Josué Aldana-Aguilar</p>
+      <p class="side-role">Electrical Engineer · Smart Grids · Applied AI</p>
     </div>
 
     <dl class="side-now">
@@ -144,7 +136,6 @@
       <a href="#work"><span>01</span>Projects</a>
       <a href="#experience"><span>02</span>Experience</a>
       <a href="#publications"><span>03</span>Research</a>
-      <a href="#writing"><span>04</span>Blog &amp; News</a>
     </nav>
 
     <div class="side-contact" id="contact">
@@ -169,12 +160,6 @@
       <a class="side-cv" href="assets/cv-josue-aldana.pdf" target="_blank" rel="noopener">Download CV <span>PDF · ES</span></a>
     </div>
 
-    <dl class="titleblock side-tb">
-      <div class="tb-cell"><dt>Drawn by</dt><dd>J. ALDANA</dd></div>
-      <div class="tb-cell"><dt>Sheet</dt><dd>01 / 01</dd></div>
-      <div class="tb-cell"><dt>Location</dt><dd>SAN SALVADOR</dd></div>
-      <div class="tb-cell"><dt>UTC</dt><dd>&#8722;06:00</dd></div>
-    </dl>
   </div>
 </aside>
 
@@ -182,15 +167,30 @@
 <main id="main">
   <!-- ============ LEAD ============ -->
   <section class="lead" id="top">
-    <div class="wrap">
-      <h1 class="lead-title">Building data-driven tools for energy utilities</h1>
-      <p class="statement">
-        I work where the <em>electricity market</em> meets the grid: fuel and
-        variable-cost data for the wholesale market, and validation of the
-        distributors' network models as El Salvador opens its
-        <em>retail market</em> for distributed generation. Before that, SCADA
-        telemetry and switching decisions on a live distribution system.
-      </p>
+    <div class="wrap lead-inner">
+      <div class="lead-text">
+        <h1 class="lead-title">Building data-driven tools for energy systems</h1>
+        <p class="statement">
+          Curious by nature and always learning, with a passion for research,
+          development and technological innovation. I work across the energy
+          sector, data analysis, process optimization, automation and AI, and I
+          look for high-impact projects where I can keep growing alongside
+          multidisciplinary teams.
+        </p>
+      </div>
+      <!-- Portrait over a title block: who drew the sheet, where, which
+           timezone. The one piece of chrome that is purely of the trade. -->
+      <figure class="hero-photo lead-photo">
+        <span class="photo-frame">
+          <img src="assets/portrait.jpg?v=2" alt="Josué Aldana-Aguilar" width="300" height="300" />
+        </span>
+        <dl class="titleblock">
+          <div class="tb-cell"><dt>Drawn by</dt><dd>J. ALDANA</dd></div>
+          <div class="tb-cell"><dt>Sheet</dt><dd>01 / 01</dd></div>
+          <div class="tb-cell"><dt>Location</dt><dd>SAN SALVADOR</dd></div>
+          <div class="tb-cell"><dt>UTC</dt><dd>&#8722;06:00</dd></div>
+        </dl>
+      </figure>
     </div>
   </section>
 
@@ -201,15 +201,13 @@
        closes amber, recloser 79 rings, a teal dot travels down to the CT
        tap, the IED LED blinks, the RTU antenna emits, telemetry flows to
        the SCADA panel, and the curve draws with its threshold marker.
-       A second row carries the market side: the distributor's network
-       model is checked, then feeds a merit-order curve that clears at the
-       demand line. Fully self-contained (see the <style> block in <head>): doesn't
+       Fully self-contained (see the <style> block in <head>): doesn't
        depend on assets/style.css, so it can't break anything else on the
        page. prefers-reduced-motion shows the end state with no motion. -->
   <div class="signal-diagram">
-    <svg class="hd" viewBox="0 0 1200 410" role="img" aria-labelledby="hd-title hd-desc" xmlns="http://www.w3.org/2000/svg">
+    <svg class="hd" viewBox="0 0 1200 260" role="img" aria-labelledby="hd-title hd-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="hd-title">Single-line diagram of a distribution feeder with telemetry</title>
-      <desc id="hd-desc">The bus energizes the feeder through breaker 52 and recloser 79. A current transformer feeds an IED that reports to an RTU; the RTU sends telemetry to a SCADA panel where the curve crosses a threshold. Below, the distributor's network model is validated and feeds the market, where a merit-order supply curve meets demand at the clearing price.</desc>
+      <desc id="hd-desc">The bus energizes the feeder through breaker 52 and recloser 79. A current transformer feeds an IED that reports to an RTU; the RTU sends telemetry to a SCADA panel where the curve crosses a threshold.</desc>
 
       <!-- ZONE 1 · PRIMARY SYSTEM -->
       <path class="hd-struct hd-draw" pathLength="1" d="M60 55 V125" style="--d:.05s" />
@@ -255,24 +253,6 @@
       <path class="hd-curve hd-draw" pathLength="1" d="M950 195 C1000 185 1030 200 1060 175 S1105 132 1125 126" style="--d:2.6s" />
       <circle class="hd-marker" cx="1092" cy="150" r="4" />
 
-      <!-- ZONE 4 · validation, then the market (second row) -->
-      <path class="hd-ctrl hd-fade" d="M360 151 V320 H520" style="--d:3.3s" />
-      <path class="hd-travel" pathLength="1" d="M360 151 V320 H520" style="--d:3.45s" />
-      <g><title>Distributor network model</title>
-        <rect class="hd-box" x="520" y="300" width="90" height="40" />
-      </g>
-      <path class="hd-ctrl hd-fade" d="M610 320 H660" style="--d:3.8s" />
-      <path class="hd-travel" pathLength="1" d="M610 320 H660" style="--d:3.95s" />
-      <g><title>Data validation</title>
-        <rect class="hd-box" x="660" y="300" width="90" height="40" />
-        <path class="hd-check hd-draw" pathLength="1" d="M729 320 l5 6 l10 -12" style="--d:4.1s" />
-      </g>
-      <path class="hd-flow hd-flow-2" d="M750 320 H935" />
-      <path class="hd-struct hd-draw" pathLength="1" d="M940 270 V370 H1140" style="--d:4.2s" />
-      <path class="hd-curve hd-draw" pathLength="1" d="M950 362 H990 V350 H1030 V336 H1068 V318 H1104 V294 H1134" style="--d:4.4s" />
-      <line class="hd-thresh hd-fade" x1="1086" y1="276" x2="1086" y2="370" style="--d:4.8s" />
-      <circle class="hd-marker hd-marker-2" cx="1086" cy="318" r="4" />
-
       <g class="hd-labels" aria-hidden="true">
         <text x="50" y="45">BUS</text>
         <text x="162" y="68">52</text>
@@ -285,12 +265,6 @@
         <text class="hd-cap" x="60" y="245">PRIMARY SYSTEM</text>
         <text class="hd-cap" x="470" y="245">PROTECTION &amp; TELEMETRY</text>
         <text class="hd-cap" x="940" y="245">DATA &amp; DECISION</text>
-        <text x="546" y="324">MODEL</text>
-        <text x="669" y="324">CHECK</text>
-        <text x="952" y="290">MARKET</text>
-        <text x="1094" y="290">P</text>
-        <text class="hd-cap" x="470" y="395">MODEL VALIDATION</text>
-        <text class="hd-cap" x="940" y="395">WHOLESALE &amp; RETAIL MARKET</text>
       </g>
     </svg>
     <noscript><style>.hd *{animation-play-state:running !important}</style></noscript>
@@ -400,6 +374,13 @@
             <ul class="stack"><li>NSGA-II</li><li>Longley-Rice ITM</li><li>Fresnel zone</li><li>SRTM / GIS</li><li>ML calibration</li><li>SCADA / AMI</li><li>Python</li></ul>
           </li>
 
+      </ol>
+
+      <div class="work-head work-head-2">
+        <h3 class="pubs-title">Atmospheric &amp; environmental data</h3>
+        <p class="section-sub">Near-space missions and meteorological data, from research work.</p>
+      </div>
+      <ol class="projects">
           <li class="project">
             <!-- the real flight profile: near-linear ascent at a steady climb
                  rate, burst at ceiling (teal), a steep free-fall until the
@@ -424,7 +405,7 @@
               </g>
             </svg>
             <div class="p-meta">
-              <span class="desig">P-03</span>
+              <span class="desig">A-01</span>
               <span class="status status-done">Completed</span>
             </div>
             <h4>High-Altitude Balloon Trajectory Simulation</h4>
@@ -650,10 +631,14 @@
   </section>
 
   <!-- ============ WRITING ============
+       HIDDEN for now (the `hidden` attribute below): kept in the page only
+       because the build injects the article list between the ARTICLES
+       markers and fails without them. Remove `hidden` and restore the
+       "04 Blog & News" link in the side nav to bring it back.
        The list between the ARTICLES markers is GENERATED by scripts/build.mjs
        from content/*.md — anything you type there is overwritten on the next
        deploy. Add an article by adding a markdown file, not by editing this. -->
-  <section class="section sec-flush" id="writing">
+  <section class="section sec-flush" id="writing" hidden>
     <div class="band">
       <div class="wrap band-inner">
         <span class="band-dot" aria-hidden="true"></span>

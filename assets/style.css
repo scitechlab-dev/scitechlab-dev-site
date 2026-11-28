@@ -463,6 +463,7 @@ a { color: inherit; text-decoration: none; }
    Amber dot = still being built (the physical-side accent: work in the
    field), teal = finished and measured. */
 .work-head { margin: 22px 0 24px; }
+.work-head-2 { margin-top: 48px; }
 .p-meta {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   margin: 14px 0 8px;
@@ -1314,27 +1315,27 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 .home { --header-h: 0px; background: var(--bg-2); }
 .layout { display: flex; align-items: flex-start; min-height: 100vh; }
 
-/* ---------- side column ---------- */
+/* ---------- side column ----------
+   Always whole and never scrolls: it is exactly one viewport tall and its
+   spacing is in vh, so it breathes on tall screens and tightens on short ones.
+   Only below 560px of height (a phone on its side) does it fall back to
+   scrolling, because clipping the contact links would be worse. */
 .side {
-  flex: 0 0 320px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  flex: 0 0 300px; position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden;
   background: var(--navy); color: var(--on-navy);
 }
 .side-inner {
-  min-height: 100%; box-sizing: border-box; padding: 34px 28px 26px;
-  display: flex; flex-direction: column; gap: 24px;
+  height: 100%; box-sizing: border-box;
+  padding: clamp(22px, 4.5vh, 40px) 28px clamp(18px, 3.5vh, 30px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: clamp(12px, 2.6vh, 28px);
 }
-.side-id { display: flex; flex-direction: column; gap: 18px; }
-.side-photo { margin: 7px 0 0 7px; }
-.side-photo img {
-  display: block; width: 116px; height: 116px; object-fit: cover;
-  filter: grayscale(1) contrast(1.05); background: var(--navy-2);
-}
+.side-id { display: flex; flex-direction: column; }
 .side-name { margin: 0; font-size: 1.32rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.25; }
 .side-role {
   margin: 6px 0 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--on-navy-faint); line-height: 1.6;
 }
-.side-now { margin: 0; display: flex; flex-direction: column; gap: 11px; }
+.side-now { margin: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 14px); }
 .side-now dt {
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
   text-transform: uppercase; color: var(--on-navy-faint);
@@ -1343,7 +1344,7 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 
 .side-nav { display: flex; flex-direction: column; border-top: 1px solid var(--navy-line); }
 .side-nav a {
-  display: flex; align-items: baseline; gap: 14px; padding: 10px 0;
+  display: flex; align-items: baseline; gap: 14px; padding: clamp(7px, 1.4vh, 11px) 0;
   border-bottom: 1px solid var(--navy-line);
   font-size: 0.92rem; color: var(--on-navy-dim); transition: color 0.2s ease;
 }
@@ -1351,7 +1352,7 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 .side-nav a:hover, .side-nav a[aria-current="true"] { color: var(--on-navy); }
 .side-nav a[aria-current="true"] span { color: var(--accent-mark); }
 
-.side-contact { display: flex; flex-direction: column; gap: 14px; margin-top: auto; }
+.side-contact { display: flex; flex-direction: column; gap: clamp(10px, 1.8vh, 14px); }
 .side-mail {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-size: 12px; color: var(--on-navy);
@@ -1375,21 +1376,26 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 .side-cv span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--on-navy-faint); }
 .side-cv:hover { background: var(--navy-2); }
 
-/* the title block, re-inked for navy */
-.side-tb { margin-top: 0; border-color: var(--navy-line); }
-.side-tb .tb-cell { border-color: var(--navy-line); padding: 7px 10px; }
-.side-tb .tb-cell dt { color: var(--on-navy-faint); }
-.side-tb .tb-cell dd { color: var(--on-navy); font-size: 11px; }
+@media (min-width: 901px) and (max-height: 640px) {
+  .side-name { font-size: 1.15rem; }
+  .side-now dd { font-size: 0.82rem; }
+  .side-nav a { font-size: 0.86rem; }
+}
+@media (min-width: 901px) and (max-height: 560px) {
+  .side { overflow-y: auto; }
+  .side-inner { height: auto; min-height: 100%; }
+}
 
 /* ---------- content column ---------- */
 .content { flex: 1 1 auto; min-width: 0; }
-.lead { padding-block: 52px 40px; }
+.lead { padding-block: 48px 40px; }
+.lead-inner { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; }
+.lead-photo img { width: 240px; height: 240px; }
 .lead-title {
   margin: 0 0 22px; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.06;
-  letter-spacing: -0.025em; font-weight: 700; max-width: 18ch;
+  letter-spacing: -0.025em; font-weight: 700; max-width: 22ch;
 }
-.lead .statement { font-size: clamp(1.05rem, 1.6vw, 1.32rem); max-width: 56ch; color: var(--ink-dim); }
-.lead .statement em { color: var(--ink); }
+.lead .statement { font-size: clamp(1.02rem, 1.5vw, 1.22rem); max-width: 54ch; color: var(--ink-dim); }
 
 /* section bands go navy on the home page: the only strong colour in the
    content column, so each section start is unmistakable */
@@ -1432,12 +1438,17 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 @media (max-width: 900px) {
   .layout { display: block; }
   .side { position: static; height: auto; overflow: visible; }
-  .side-inner { padding: 28px var(--pad) 24px; gap: 20px; }
-  .side-id { flex-direction: row; align-items: center; gap: 18px; }
-  .side-photo img { width: 92px; height: 92px; }
+  .side-inner { height: auto; padding: 24px var(--pad) 22px; gap: 18px; }
   .side-nav { flex-direction: row; flex-wrap: wrap; border-top: none; gap: 0 18px; }
   .side-nav a { border-bottom: none; padding: 8px 0; }
-  .side-contact { margin-top: 0; }
-  .side-tb { display: none; }
-  .lead { padding-block: 40px 32px; }
+  .lead { padding-block: 32px 32px; }
+  .lead-inner { grid-template-columns: 1fr; gap: 24px; }
+  .lead-photo { order: -1; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .lead-photo img { width: 120px; height: 120px; }
+  .lead-photo .titleblock { margin-top: 0; flex: 1 1 220px; max-width: 320px; }
+}
+@media (max-width: 620px) {
+  .lead-photo { flex-direction: row; }
+  .lead-photo .titleblock { flex: 1 1 200px; }
+  .lead-photo img { width: 104px; height: 104px; }
 }
