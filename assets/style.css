@@ -1543,6 +1543,8 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 .ed .row-when { color: var(--ed-ink-faint); }
 .ed .row-what { color: var(--ed-ink); }
 .ed .row-where { color: var(--ed-ink-dim); }
+.ed .row-what a.cred { color: var(--ed-navy); border-bottom: 1px solid var(--ed-rule); }
+.ed .row-what a.cred:hover { color: var(--ed-rust); border-bottom-color: var(--ed-rust); }
 .ed .skills { border-top-color: var(--ed-rule); }
 .ed .skills > div { border-bottom-color: var(--ed-rule); }
 .ed .skills dt { color: var(--ed-ink-faint); }
