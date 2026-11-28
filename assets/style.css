@@ -1566,6 +1566,7 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 .ed-papers a { font-family: var(--serif); font-size: 1.02rem; line-height: 1.3; color: var(--ed-ink); }
 .ed-papers a:hover { color: var(--ed-navy); text-decoration: underline; text-underline-offset: 3px; }
 .ed-papers .pp-venue { font-family: var(--mono); font-size: 11px; color: var(--ed-ink-faint); }
+.ed-papers a.pp-cert { font-family: var(--mono); font-size: 11px; color: var(--ed-navy); border-bottom: 1px solid var(--ed-rule); }
 
 /* ---------- 04 blog & news ---------- */
 .ed-blog { background: var(--ed-paper-2); border-top: 1px solid var(--ed-rule); }
