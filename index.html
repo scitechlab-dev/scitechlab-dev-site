@@ -29,82 +29,15 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=27" />
-<style>
-/* ============ SIGNAL-CHAIN DIAGRAM (animated) ============
-   Self-contained on purpose: every selector is scoped under .hd, and
-   every class is prefixed hd-, so this can't collide with or be
-   overridden by anything in assets/style.css. Colors are sampled
-   straight from the site's existing palette (black bg, #ffb000 amber,
-   #2dd4bf teal, #31313a structural gray) so it drops in without
-   touching the stylesheet at all. Sequence: primary spine draws in,
-   breaker 52 closes, recloser 79 rings, a dot travels down to the CT
-   tap, the IED LED blinks, the RTU antenna emits, telemetry flows to
-   the SCADA panel, the curve draws and the threshold marker pops. */
-.signal-diagram{ background:#eef2f8; padding:2rem 0; overflow:hidden; border-top:1px solid #d5dce8; border-bottom:1px solid #d5dce8; }
-.signal-diagram .hd{
-  --hd-struct:#b4b9c2;
-  --hd-label:#565a63;
-  --hd-cap:#6e737e;
-  --hd-bg:#eef2f8;
-  --hd-power:#8a5200;
-  --hd-data:#0e7490;
-  display:block;
-  width:min(1200px,94%);
-  margin-inline:auto;
-}
-.hd path,.hd line{fill:none;stroke-linecap:round}
-.hd circle{fill:none}
-.hd .hd-struct{stroke:var(--hd-struct);stroke-width:1.5}
-.hd .hd-solid{fill:var(--hd-bg)}
-.hd .hd-box{fill:var(--hd-bg);stroke:var(--hd-struct);stroke-width:1.5}
-.hd .hd-ctrl{stroke:var(--hd-struct);stroke-width:1.2;stroke-dasharray:2 5}
-.hd .hd-draw,.hd .hd-energize,.hd .hd-travel{stroke-linecap:butt}
-.hd .hd-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:hd-draw .7s ease-out both;animation-delay:var(--d,0s)}
-.hd .hd-fade{opacity:0;animation:hd-fade .5s ease-out both;animation-delay:var(--d,0s)}
-.hd .hd-energize{stroke:var(--hd-power);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;animation:hd-draw .9s ease-out both;animation-delay:.9s}
-.hd .hd-breaker{fill:var(--hd-bg);stroke:var(--hd-power);stroke-width:2;animation:hd-close .3s ease-out both;animation-delay:.85s}
-.hd .hd-ring{stroke:var(--hd-power);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:hd-ring .7s ease-out both;animation-delay:1.05s}
-.hd .hd-travel{stroke:var(--hd-data);stroke-width:2;stroke-dasharray:.18 .82;stroke-dashoffset:1.18;animation:hd-travel .5s linear both;animation-delay:var(--d,0s)}
-.hd .hd-led{fill:var(--hd-data);opacity:.2;animation:hd-blink 2s linear infinite;animation-delay:1.6s}
-.hd .hd-emit{stroke:var(--hd-data);stroke-width:1.5;opacity:0;animation:hd-emit 2.4s ease-out infinite}
-.hd .hd-e1{animation-delay:2.2s}
-.hd .hd-e2{animation-delay:2.5s}
-.hd .hd-flow{stroke:var(--hd-data);stroke-width:2;stroke-dasharray:3 9;opacity:0;animation:hd-fade .4s ease-out both,hd-flowmove 1s linear infinite;animation-delay:2.2s,2.2s}
-.hd .hd-thresh{stroke:#a6abb5;stroke-width:1;stroke-dasharray:4 6}
-.hd .hd-curve{stroke:var(--hd-data);stroke-width:2}
-.hd .hd-marker{fill:var(--hd-data);opacity:0;transform-box:fill-box;transform-origin:center;animation:hd-pop .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:3.3s}
-.hd .hd-labels text{fill:var(--hd-label);font:14px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.05em}
-.hd .hd-labels .hd-cap{font-size:12.5px;letter-spacing:.16em;fill:var(--hd-cap)}
-.hd *{animation-play-state:paused}
-.hd.play *{animation-play-state:running}
-@keyframes hd-draw{to{stroke-dashoffset:0}}
-@keyframes hd-fade{to{opacity:1}}
-@keyframes hd-close{to{fill:var(--hd-power)}}
-@keyframes hd-ring{from{opacity:.8;transform:scale(.5)}to{opacity:0;transform:scale(1.8)}}
-@keyframes hd-travel{to{stroke-dashoffset:0}}
-@keyframes hd-blink{0%,100%{opacity:.2}50%{opacity:1}}
-@keyframes hd-emit{0%{opacity:0}15%{opacity:.9}60%,100%{opacity:0}}
-@keyframes hd-flowmove{to{stroke-dashoffset:-12}}
-@keyframes hd-pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
-@media (prefers-reduced-motion: reduce){
-  .hd *{animation:none !important}
-  .hd .hd-draw,.hd .hd-energize{stroke-dashoffset:0}
-  .hd .hd-fade,.hd .hd-flow,.hd .hd-emit,.hd .hd-marker{opacity:1}
-  .hd .hd-breaker{fill:var(--hd-power)}
-  .hd .hd-led{opacity:.9}
-  .hd .hd-ring,.hd .hd-travel{opacity:0}
-}
-@media (max-width:640px){ .signal-diagram{padding:1.6rem 0} }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css?v=28" />
 </head>
-<body class="home">
+<body class="home ed">
 <!-- ============ INTRO ============
      Shown once per browser session, only when the head script added .intro to
-     <html> (so never without JS, and never with reduced motion). The name
-     builds letter by letter, the degree fades in under it, then the sheet
-     fades out. Click or any key skips it. Purely decorative: aria-hidden. -->
+     <html> (never without JS, never with reduced motion). The name builds
+     letter by letter, the degree fades in under it, then it fades out. Click
+     or any key skips it. Decorative only: aria-hidden. -->
 <div id="intro" aria-hidden="true">
   <div class="intro-inner">
     <p class="intro-name"><span style="--i:0">J</span><span style="--i:1">o</span><span style="--i:2">s</span><span style="--i:3">u</span><span style="--i:4">é</span><span class="sp" style="--i:5"> </span><span style="--i:6">A</span><span style="--i:7">l</span><span style="--i:8">d</span><span style="--i:9">a</span><span style="--i:10">n</span><span style="--i:11">a</span><span style="--i:12">-</span><span style="--i:13">A</span><span style="--i:14">g</span><span style="--i:15">u</span><span style="--i:16">i</span><span style="--i:17">l</span><span style="--i:18">a</span><span style="--i:19">r</span></p>
@@ -114,413 +47,268 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Two columns: a fixed navy column carries identity, navigation and contact,
-     so the content column never needs a hero or a contact section of its own.
-     Below 900px the column becomes the top of the page. -->
-<div class="layout">
-
-<aside class="side" aria-label="Profile">
-  <div class="side-inner">
-    <div class="side-id">
-      <p class="side-name">Josué Aldana-Aguilar</p>
-      <p class="side-role">Electrical Engineer · Smart Grids · Applied AI</p>
-    </div>
-
-    <dl class="side-now">
-      <div><dt>Now</dt><dd>Electricity Market Analyst, Unidad de Transacciones</dd></div>
-      <div><dt>Also</dt><dd>Validating distributors' network models for the retail market</dd></div>
-      <div><dt>Studying</dt><dd>MSc Data Science, UOC</dd></div>
-    </dl>
-
-    <nav class="side-nav" aria-label="Sections">
-      <a href="#work"><span>01</span>Projects</a>
-      <a href="#experience"><span>02</span>Experience</a>
-      <a href="#publications"><span>03</span>Research</a>
+<!-- ============ MASTHEAD ============ -->
+<header class="ed-head">
+  <div class="ed-wrap ed-head-inner">
+    <a class="ed-brand" href="#top">Josué Aldana-Aguilar</a>
+    <nav class="ed-nav" aria-label="Primary">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Research</a>
+      <a href="#writing">Blog &amp; News</a>
+      <a class="ed-nav-cv" href="assets/cv-josue-aldana.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↓</span></a>
     </nav>
-
-    <div class="side-contact" id="contact">
-      <a class="side-mail" href="mailto:jaldana.aguilar@ieee.org">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
-        <span>jaldana.aguilar@ieee.org</span>
-      </a>
-      <ul class="social">
-        <li><a href="https://linkedin.com/in/scitechlab" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
-        </a></li>
-        <li><a href="https://github.com/scitechlab-dev" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
-        </a></li>
-        <li><a href="https://scholar.google.com/citations?user=0HbWf_4AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" /></svg>
-        </a></li>
-        <li><a href="https://orcid.org/0000-0002-7686-5065" target="_blank" rel="noopener" aria-label="ORCID">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" /></svg>
-        </a></li>
-      </ul>
-      <a class="side-cv" href="assets/cv-josue-aldana.pdf" target="_blank" rel="noopener">Download CV <span>PDF · ES</span></a>
-    </div>
-
   </div>
-</aside>
+</header>
 
-<div class="content">
 <main id="main">
-  <!-- ============ LEAD ============ -->
-  <section class="lead" id="top">
-    <div class="wrap lead-inner">
-      <div class="lead-text">
-        <h1 class="lead-title">Building data-driven tools for energy systems</h1>
-        <p class="statement">
+
+  <!-- ============ HERO ============
+       Serif headline across most of the measure; the portrait stands as
+       "Fig. 1" with a navy block offset behind it. -->
+  <section class="ed-hero" id="top">
+    <div class="ed-wrap ed-hero-grid">
+      <div class="ed-hero-text">
+        <p class="ed-kicker">Electrical Engineer · San Salvador</p>
+        <h1 class="ed-title">Data-driven tools for <em>energy systems</em></h1>
+        <p class="ed-lede">
           Curious by nature and always learning, with a passion for research,
           development and technological innovation. I work across the energy
-          sector, data analysis, process optimization, automation and AI, and I
-          look for high-impact projects where I can keep growing alongside
+          sector, data analysis, process optimization, automation and AI, and
+          I look for high-impact projects where I can keep growing alongside
           multidisciplinary teams.
         </p>
+        <dl class="ed-facts">
+          <div><dt>Now</dt><dd>Electricity Market Analyst, Unidad de Transacciones</dd></div>
+          <div><dt>Also</dt><dd>Network-model validation for the retail market</dd></div>
+          <div><dt>Studying</dt><dd>MSc Data Science, UOC</dd></div>
+        </dl>
       </div>
-      <!-- Portrait over a title block: who drew the sheet, where, which
-           timezone. The one piece of chrome that is purely of the trade. -->
-      <figure class="hero-photo lead-photo">
-        <span class="photo-frame">
+      <figure class="ed-portrait">
+        <span class="ed-portrait-frame">
           <img src="assets/portrait.jpg?v=2" alt="Josué Aldana-Aguilar" width="300" height="300" />
         </span>
-        <dl class="titleblock">
-          <div class="tb-cell"><dt>Drawn by</dt><dd>J. ALDANA</dd></div>
-          <div class="tb-cell"><dt>Sheet</dt><dd>01 / 01</dd></div>
-          <div class="tb-cell"><dt>Location</dt><dd>SAN SALVADOR</dd></div>
-          <div class="tb-cell"><dt>UTC</dt><dd>&#8722;06:00</dd></div>
-        </dl>
+        <figcaption>Fig. 1 — The author, San Salvador, UTC−6.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ============ SIGNAL CHAIN (animated) ============
-       Same story as before — a distribution feeder turned into data — now
-       drawn as a sequenced single-line diagram instead of a static strip.
-       On load/scroll-into-view: the primary spine draws in, breaker 52
-       closes amber, recloser 79 rings, a teal dot travels down to the CT
-       tap, the IED LED blinks, the RTU antenna emits, telemetry flows to
-       the SCADA panel, and the curve draws with its threshold marker.
-       Fully self-contained (see the <style> block in <head>): doesn't
-       depend on assets/style.css, so it can't break anything else on the
-       page. prefers-reduced-motion shows the end state with no motion. -->
-  <div class="signal-diagram">
-    <svg class="hd" viewBox="0 0 1200 260" role="img" aria-labelledby="hd-title hd-desc" xmlns="http://www.w3.org/2000/svg">
-      <title id="hd-title">Single-line diagram of a distribution feeder with telemetry</title>
-      <desc id="hd-desc">The bus energizes the feeder through breaker 52 and recloser 79. A current transformer feeds an IED that reports to an RTU; the RTU sends telemetry to a SCADA panel where the curve crosses a threshold.</desc>
-
-      <!-- ZONE 1 · PRIMARY SYSTEM -->
-      <path class="hd-struct hd-draw" pathLength="1" d="M60 55 V125" style="--d:.05s" />
-      <path class="hd-struct hd-draw" pathLength="1" d="M60 90 H880" style="--d:.15s" />
-      <path class="hd-struct hd-fade" d="M880 90 l-10 -5 m10 5 l-10 5" style="--d:.8s" />
-      <g><title>52 — AC circuit breaker</title>
-        <rect class="hd-breaker" x="162" y="82" width="16" height="16" />
-      </g>
-      <g><title>79 — Reclosing relay</title>
-        <circle class="hd-struct hd-solid" cx="270" cy="90" r="10" />
-        <circle class="hd-ring" cx="270" cy="90" r="10" />
-      </g>
-      <g><title>Feeder — distribution transformer</title>
-        <path class="hd-struct hd-draw" pathLength="1" d="M360 90 V119" style="--d:.5s" />
-        <circle class="hd-struct hd-solid hd-draw" pathLength="1" cx="360" cy="128" r="9" style="--d:.6s" />
-        <circle class="hd-struct hd-solid hd-draw" pathLength="1" cx="360" cy="142" r="9" style="--d:.7s" />
-      </g>
-      <path class="hd-energize" pathLength="1" d="M60 90 H880" />
-
-      <!-- ZONE 2 · PROTECTION & TELEMETRY -->
-      <g><title>CT — Current transformer</title>
-        <circle class="hd-struct hd-solid" cx="470" cy="90" r="10" />
-      </g>
-      <path class="hd-ctrl hd-fade" d="M470 100 V170 H520" style="--d:1.3s" />
-      <path class="hd-travel" pathLength="1" d="M470 100 V170 H520" style="--d:1.5s" />
-      <g><title>IED — Intelligent electronic device</title>
-        <rect class="hd-box" x="520" y="150" width="90" height="40" />
-        <circle class="hd-led" cx="600" cy="160" r="3" />
-      </g>
-      <path class="hd-ctrl hd-fade" d="M610 170 H660" style="--d:1.8s" />
-      <path class="hd-travel" pathLength="1" d="M610 170 H660" style="--d:1.95s" />
-      <g><title>RTU — Remote terminal unit</title>
-        <rect class="hd-box" x="660" y="150" width="90" height="40" />
-        <line class="hd-struct" x1="705" y1="150" x2="705" y2="128" />
-        <path class="hd-emit hd-e1" d="M695 122 a10 10 0 0 1 20 0" />
-        <path class="hd-emit hd-e2" d="M689 116 a16 16 0 0 1 32 0" />
-      </g>
-
-      <!-- ZONE 3 · DATA & DECISION -->
-      <path class="hd-flow" d="M750 170 H935" />
-      <path class="hd-struct hd-draw" pathLength="1" d="M940 110 V210 H1140" style="--d:2.2s" />
-      <line class="hd-thresh hd-fade" x1="940" y1="150" x2="1140" y2="150" style="--d:2.6s" />
-      <path class="hd-curve hd-draw" pathLength="1" d="M950 195 C1000 185 1030 200 1060 175 S1105 132 1125 126" style="--d:2.6s" />
-      <circle class="hd-marker" cx="1092" cy="150" r="4" />
-
-      <g class="hd-labels" aria-hidden="true">
-        <text x="50" y="45">BUS</text>
-        <text x="162" y="68">52</text>
-        <text x="262" y="68">79</text>
-        <text x="374" y="140">XFMR</text>
-        <text x="462" y="68">CT</text>
-        <text x="551" y="174">IED</text>
-        <text x="691" y="174">RTU</text>
-        <text x="940" y="100">SCADA</text>
-        <text class="hd-cap" x="60" y="245">PRIMARY SYSTEM</text>
-        <text class="hd-cap" x="470" y="245">PROTECTION &amp; TELEMETRY</text>
-        <text class="hd-cap" x="940" y="245">DATA &amp; DECISION</text>
-      </g>
-    </svg>
-    <noscript><style>.hd *{animation-play-state:running !important}</style></noscript>
-  </div>
-
-  <!-- ============ PROJECTS ============
-       One grid, no domain split: each project is meant to show electrical
-       engineering, data and software working on the same problem, so the
-       keywords under each card carry the disciplines instead of a heading.
-       Status is either "In progress" or "Completed"; link only to things a
-       visitor can actually open (private repos 404 for them). -->
-  <section class="section sec-flush" id="work">
-    <div class="band">
-      <div class="wrap band-inner">
-        <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label"><span class="band-num">01</span>Projects</h2>
+  <!-- ============ 01 · PROJECTS ============
+       Navy section. The figure on the left is one SVG with a scene per
+       project; the list on the right drives it. It advances on its own every
+       few seconds (paused while the pointer or focus is inside, and never
+       with reduced motion); clicking a project shows its scene. -->
+  <section class="ed-projects" id="work">
+    <div class="ed-wrap">
+      <div class="ed-sec-head ed-sec-head--light">
+        <span class="ed-num" aria-hidden="true">01</span>
+        <div>
+          <h2>Projects</h2>
+          <p>Smart grids first, then atmospheric data.</p>
+        </div>
       </div>
-    </div>
 
-    <div class="wrap domain-projects">
-      <div class="work-head">
-        <h3 class="pubs-title">Smart grid projects</h3>
-        <p class="section-sub">Power systems, data and optimization applied to the same problem.</p>
+      <div class="pj" data-pj>
+        <figure class="pj-fig" data-active="0">
+          <svg class="pj-svg" viewBox="0 0 520 280" role="img" aria-label="Animated figure of the selected project">
+            <!-- scene 0 · GNN fault location: the feeder as a graph, messages
+                 passing along the edges, probability rising at one bus -->
+            <g class="scene scene-0">
+              <path class="st" d="M40 70V210" stroke-width="5" />
+              <path class="st" d="M40 140H150L220 90H340L420 76H486" />
+              <path class="st" d="M150 140L218 190H360L440 206" />
+              <path class="st" d="M220 90L262 52" />
+              <path class="st dashd" d="M340 90L360 190" />
+              <path class="msg" pathLength="1" d="M40 140H150L220 90H340L420 76H486" />
+              <path class="msg msg-2" pathLength="1" d="M150 140L218 190H360L440 206" />
+              <g class="nodes">
+                <circle cx="96" cy="140" r="6" /><circle cx="150" cy="140" r="6" />
+                <circle cx="220" cy="90" r="6" /><circle cx="262" cy="52" r="6" />
+                <circle cx="280" cy="90" r="6" /><circle cx="340" cy="90" r="6" />
+                <circle cx="420" cy="76" r="6" /><circle cx="486" cy="76" r="6" />
+                <circle cx="218" cy="190" r="6" /><circle cx="360" cy="190" r="6" />
+                <circle cx="440" cy="206" r="6" />
+              </g>
+              <rect class="sensor" x="143" y="112" width="14" height="14" />
+              <rect class="sensor" x="333" y="62" width="14" height="14" />
+              <circle class="prob p1" cx="218" cy="190" r="13" />
+              <circle class="prob p2" cx="290" cy="190" r="16" />
+              <circle class="ring" cx="290" cy="190" r="16" />
+              <circle class="hit" cx="290" cy="190" r="6" />
+              <text class="lbl" x="40" y="250">BUS</text>
+              <text class="lbl" x="250" y="236">P(FAULT)</text>
+            </g>
+
+            <!-- scene 1 · RF gateway placement: terrain, two masts, the
+                 Fresnel zone drawing in, signal leaving the concentrator,
+                 measured links appearing on the path -->
+            <g class="scene scene-1">
+              <path class="st" d="M30 236 90 220 140 228 200 200 250 210 300 186 350 198 410 214 490 222" />
+              <path class="st faint" d="M30 250H490" />
+              <path class="st" d="M76 224 86 96 96 224M78 160H94M80 128H92" />
+              <path class="st" d="M424 216 434 100 444 216M426 160H442M428 130H440" />
+              <path class="st dashd" d="M86 96 434 100" />
+              <ellipse class="fres" pathLength="1" cx="260" cy="98" rx="174" ry="30" />
+              <path class="wave w1" d="M100 84a18 18 0 0 1 0 24" />
+              <path class="wave w2" d="M110 74a32 32 0 0 1 0 44" />
+              <path class="wave w3" d="M120 64a46 46 0 0 1 0 64" />
+              <circle class="meas m1" cx="200" cy="200" r="5" />
+              <circle class="meas m2" cx="300" cy="186" r="5" />
+              <circle class="meas m3" cx="350" cy="198" r="5" />
+              <text class="lbl" x="66" y="80">GW</text>
+              <text class="lbl" x="232" y="58">FRESNEL ZONE</text>
+            </g>
+
+            <!-- scene 2 · HAB trajectory: ascent, burst, parachute descent,
+                 the payload riding the descent to the recovery point -->
+            <g class="scene scene-2">
+              <path class="st faint" d="M40 240H490" />
+              <path class="st faint" d="M40 40V240" />
+              <path class="climb" pathLength="1" d="M56 236 250 70" />
+              <path class="burst" d="M250 56V44M262 70H274M240 60l-8-8M260 60l8-8M240 80l-8 8" />
+              <circle class="burst-c" cx="250" cy="70" r="8" />
+              <path class="fall" pathLength="1" d="M250 70C262 92 270 108 280 120C310 150 370 176 470 232" />
+              <g class="payload">
+                <animateMotion data-pj-motion dur="2.4s" begin="indefinite" fill="freeze" path="M250 70C262 92 270 108 280 120C310 150 370 176 470 232" />
+                <path d="M-12 -14a12 12 0 0 1 24 0" />
+                <path d="M-12 -14 0 0M12 -14 0 0" />
+                <rect x="-5" y="0" width="10" height="8" />
+              </g>
+              <g class="payload-static" transform="translate(470 232)">
+                <path d="M-12 -14a12 12 0 0 1 24 0" />
+                <path d="M-12 -14 0 0M12 -14 0 0" />
+                <rect x="-5" y="0" width="10" height="8" />
+              </g>
+              <path class="st" d="M470 226v14M462 240h16" />
+              <text class="lbl" x="226" y="34">BURST</text>
+              <text class="lbl" x="410" y="262">RECOVERY</text>
+            </g>
+          </svg>
+          <figcaption class="pj-cap" aria-live="polite">Fig. 2 — <span data-pj-cap>GNN-based fault location.</span></figcaption>
+        </figure>
+
+        <ol class="pj-list">
+          <li class="pj-item is-on" data-i="0">
+            <button type="button" class="pj-btn" aria-pressed="true" data-cap="GNN-based fault location.">
+              <span class="pj-meta">P-01 · In progress · UNSJ-IIE</span>
+              <span class="pj-title">GNN-based fault location</span>
+              <span class="pj-text">A graph neural network that locates faults on a distribution feeder from a few measured buses, trained on OpenDSS-simulated faults over a year of real AMI load and refined with field fault records.</span>
+              <span class="pj-keys">GNN · OpenDSS · AMI data · Continual learning · Python</span>
+              <span class="pj-bar" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li class="pj-item" data-i="1">
+            <button type="button" class="pj-btn" aria-pressed="false" data-cap="RF gateway placement.">
+              <span class="pj-meta">P-02 · In progress · Target IEEE CONCAPAN 2027</span>
+              <span class="pj-title">RF gateway placement</span>
+              <span class="pj-text">Longley-Rice (ITM) over SRTM terrain, calibrated with field measurements by ML, feeding an NSGA-II search that trades cost against coverage. Builds on a GA planner in production that cut planning from weeks to hours.</span>
+              <span class="pj-keys">NSGA-II · ITM · Fresnel zone · SRTM / GIS · ML calibration</span>
+              <span class="pj-bar" aria-hidden="true"></span>
+            </button>
+          </li>
+          <li class="pj-item" data-i="2">
+            <button type="button" class="pj-btn" aria-pressed="false" data-cap="High-altitude balloon trajectory simulation.">
+              <span class="pj-meta">A-01 · Completed · Atmospheric data · IEEE 2024</span>
+              <span class="pj-title">High-altitude balloon trajectories</span>
+              <span class="pj-text">Flight simulation through ascent, burst and descent to plan near-space missions and estimate recovery zones from atmospheric data.</span>
+              <span class="pj-keys">Trajectory modeling · Atmospheric data · Python</span>
+              <span class="pj-bar" aria-hidden="true"></span>
+            </button>
+            <a class="pj-link" href="https://hab.scitechlab-dev.com" target="_blank" rel="noopener">View live project <span aria-hidden="true">→</span></a>
+          </li>
+        </ol>
       </div>
-      <ol class="projects">
-          <li class="project">
-            <!-- the network as the GNN sees it: a radial feeder drawn as a
-                 graph, buses as nodes and sections as edges, a dashed
-                 normally-open tie, a few measured buses (squares), and the
-                 teal rings are the probability the model puts on each bus —
-                 strongest where the fault most likely is. -->
-            <svg class="thumb thumb-2" viewBox="0 0 440 140" preserveAspectRatio="xMidYMid slice"
-                 aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
-                 stroke-width="1.5" stroke-linecap="round">
-              <!-- substation bus -->
-              <path d="M46 44V100" stroke-width="4" />
-              <!-- edges: trunk and laterals -->
-              <path d="M46 72H140L200 52H290L350 46H398" />
-              <path d="M140 72L196 92H286L346 100" />
-              <path d="M200 52L236 40" />
-              <!-- normally-open tie between feeders -->
-              <path d="M290 52 286 92" stroke-dasharray="3 4" opacity=".5" />
-              <!-- buses -->
-              <g class="th-fill">
-                <circle cx="96" cy="72" r="4" /><circle cx="140" cy="72" r="4" />
-                <circle cx="200" cy="52" r="4" /><circle cx="236" cy="40" r="4" />
-                <circle cx="246" cy="52" r="4" /><circle cx="290" cy="52" r="4" />
-                <circle cx="350" cy="46" r="4" /><circle cx="398" cy="46" r="4" />
-                <circle cx="196" cy="92" r="4" /><circle cx="286" cy="92" r="4" />
-                <circle cx="346" cy="100" r="4" />
-              </g>
-              <!-- measured buses: only a few carry sensors -->
-              <g stroke-width="1.3">
-                <rect x="136" y="54" width="8" height="8" />
-                <rect x="286" y="34" width="8" height="8" />
-              </g>
-              <!-- fault probability per bus -->
-              <g class="th-acc" stroke-width="1.8">
-                <circle cx="242" cy="92" r="8" />
-                <circle cx="242" cy="92" r="14" stroke-dasharray="3 4" opacity=".6" />
-                <circle cx="196" cy="92" r="8" opacity=".45" />
-              </g>
-              <circle class="th-acc-f" cx="242" cy="92" r="3.2" />
-            </svg>
-            <div class="p-meta">
-              <span class="desig">P-01</span>
-              <span class="status status-wip">In progress</span>
-            </div>
-            <h4>GNN-Based Fault Location</h4>
-            <p>A graph neural network that locates faults on a distribution feeder from a few measured buses, trained on OpenDSS-simulated faults over a year of real AMI load and refined with field fault records (human-in-the-loop) to cut restoration time.</p>
-            <p class="p-ctx">Research paper · UNSJ-IIE · Iowa 296-bus system</p>
-            <ul class="stack"><li>GNN</li><li>OpenDSS</li><li>AMI data</li><li>Fault location</li><li>Continual learning</li><li>SAIDI / CAIDI</li><li>Python</li></ul>
-          </li>
 
-          <li class="project">
-            <!-- the link budget the planner has to trust: terrain profile
-                 between a candidate concentrator and a field device, the
-                 line of sight, and the amber Fresnel zone that has to stay
-                 clear. Measurements correct the propagation model; the GA
-                 then places the towers. -->
-            <svg class="thumb" viewBox="0 0 440 140" preserveAspectRatio="xMidYMid slice"
-                 aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
-                 stroke-width="1.5" stroke-linecap="round">
-              <!-- terrain (SRTM profile) -->
-              <path d="M46 102 80 94 110 98 150 84 180 88 214 74 240 80 270 90 300 84 340 96 370 92 398 100" />
-              <path d="M46 106H398" opacity=".45" />
-              <!-- concentrator and field device -->
-              <path d="M64 96 70 52 76 96" /><path d="M66 74h8" />
-              <path d="M374 94 380 54 386 94" /><path d="M376 74h8" />
-              <!-- line of sight -->
-              <path d="M70 52 380 54" stroke-dasharray="4 5" opacity=".6" />
-              <!-- measured links along the path -->
-              <g fill="currentColor" stroke="none">
-                <circle cx="150" cy="84" r="2.2" /><circle cx="240" cy="80" r="2.2" />
-                <circle cx="300" cy="84" r="2.2" />
-              </g>
-              <!-- first Fresnel zone -->
-              <ellipse class="th-acc" stroke-width="1.8" cx="225" cy="53" rx="155" ry="15" />
-            </svg>
-            <div class="p-meta">
-              <span class="desig">P-02</span>
-              <span class="status status-wip">In progress</span>
-            </div>
-            <h4>RF Gateway Placement</h4>
-            <p>Robust placement of utility RF concentrators: a Longley-Rice (ITM) model over SRTM terrain, calibrated with field measurements by ML, feeds an NSGA-II search that trades cost against coverage under uncertainty. Builds on a GA planner in production that cut planning from weeks to hours.</p>
-            <p class="p-ctx">Paper in preparation · target IEEE CONCAPAN 2027</p>
-            <ul class="stack"><li>NSGA-II</li><li>Longley-Rice ITM</li><li>Fresnel zone</li><li>SRTM / GIS</li><li>ML calibration</li><li>SCADA / AMI</li><li>Python</li></ul>
-          </li>
-
-      </ol>
-
-      <div class="work-head work-head-2">
-        <h3 class="pubs-title">Atmospheric &amp; environmental data</h3>
-        <p class="section-sub">Near-space missions and meteorological data, from research work.</p>
-      </div>
-      <ol class="projects">
-          <li class="project">
-            <!-- the real flight profile: near-linear ascent at a steady climb
-                 rate, burst at ceiling (teal), a steep free-fall until the
-                 parachute bites, then a slow drift down to the recovery
-                 point. The asymmetry is the whole reason the sim exists. -->
-            <svg class="thumb thumb-2" viewBox="0 0 440 140" preserveAspectRatio="xMidYMid slice"
-                 aria-hidden="true" focusable="false" fill="none" stroke="currentColor"
-                 stroke-width="1.5" stroke-linecap="round">
-              <path d="M46 106H400" stroke-dasharray="4 5" opacity=".7" />
-              <path d="M46 38V106" opacity=".7" />
-              <path d="M46 52h5M46 70h5M46 88h5" opacity=".55" />
-              <path d="M58 104 190 50" />
-              <path d="M190 50c8 12 14 22 20 30" />
-              <path d="M210 80c16 12 44 18 78 20s70 4 96 6" stroke-dasharray="6 4" />
-              <path d="M238 78a16 16 0 0 1 32 0" />
-              <path d="M238 78 252 92M270 78 256 92M254 78v14" opacity=".8" />
-              <rect x="248" y="92" width="12" height="9" rx="1" />
-              <path d="M384 99v7M378 106h13" />
-              <g class="th-acc" stroke-width="1.8">
-                <circle cx="190" cy="50" r="5" />
-                <path d="M190 41v-6M199 50h6M184 44l-4-4M196 44l4-4M184 56l-4 4" />
-              </g>
-            </svg>
-            <div class="p-meta">
-              <span class="desig">A-01</span>
-              <span class="status status-done">Completed</span>
-            </div>
-            <h4>High-Altitude Balloon Trajectory Simulation</h4>
-            <p>Flight simulation through ascent, burst and descent to plan near-space missions and estimate recovery zones from atmospheric data.</p>
-            <p class="p-ctx">Published · IEEE CONCAPAN XLII, 2024</p>
-            <ul class="stack"><li>Trajectory modeling</li><li>Atmospheric data</li><li>Mission planning</li><li>Python</li></ul>
-            <p class="p-link"><a href="https://hab.scitechlab-dev.com" target="_blank" rel="noopener">View live project <span aria-hidden="true">→</span></a></p>
-          </li>
-      </ol>
-
-      <!-- Coursework and hands-on study that is still running. Kept as plain
-           rows, not cards, so it never competes with the projects above. -->
-      <div class="learning">
-        <h3 class="learning-title">Current learning</h3>
-        <ul class="rows">
-          <li class="row">
-            <span class="row-when">Sep 2026 – now</span>
-            <span class="row-what">Applied Artificial Intelligence for Electrical Engineering</span>
-            <span class="row-where">UNSJ-IIE · Argentina</span>
-          </li>
-          <li class="row">
-            <span class="row-when">In progress</span>
-            <span class="row-what">MSc in Data Science</span>
-            <span class="row-where">Universitat Oberta de Catalunya</span>
-          </li>
-          <li class="row">
-            <span class="row-when">Ongoing</span>
-            <span class="row-what">Project-based FPGA learning on ZedBoard (Zynq-7000, Vivado)</span>
-            <span class="row-where">Self-directed</span>
-          </li>
+      <div class="ed-learning">
+        <h3>Learning now</h3>
+        <ul>
+          <li><span>Applied AI for Electrical Engineering</span><span>UNSJ-IIE · since Sep 2026</span></li>
+          <li><span>MSc in Data Science</span><span>Universitat Oberta de Catalunya</span></li>
+          <li><span>Project-based FPGA on ZedBoard</span><span>Zynq-7000 · Vivado</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ EXPERIENCE ============
-       The web version of the CV in assets/cv-josue-aldana.pdf (source in
-       cv/cv.tex). Keep both in step. The public CV carries no phone number or
-       references on purpose. -->
-  <section class="section sec-flush" id="experience">
-    <div class="band">
-      <div class="wrap band-inner">
-        <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label"><span class="band-num">02</span>Experience</h2>
+  <!-- ============ 02 · EXPERIENCE  +  03 · RESEARCH ============ -->
+  <section class="ed-wrap ed-two">
+    <div id="experience" class="ed-exp">
+      <div class="ed-sec-head">
+        <span class="ed-num" aria-hidden="true">02</span>
+        <h2>Experience</h2>
       </div>
-    </div>
-
-    <div class="wrap exp-body">
-      <div class="exp-head">
-        <div>
-          <h3 class="pubs-title">Experience &amp; education</h3>
-          <p class="section-sub">Wholesale market, distribution operations, SCADA/OT and the data work in between.</p>
-        </div>
-        <a class="btn btn-ghost" href="assets/cv-josue-aldana.pdf" target="_blank" rel="noopener">Download CV <span class="btn-note">PDF · ES</span></a>
-      </div>
-
-      <div class="exp-grid">
-        <div class="exp-col">
-          <h4 class="exp-sub">Professional</h4>
-
-          <article class="exp">
-            <p class="exp-when">Sep 2026 – now</p>
-            <h5>Electricity Market Analyst</h5>
-            <p class="exp-org">Unidad de Transacciones (UT) · San Salvador</p>
-            <ul>
+      <ol class="ed-jobs">
+        <li>
+          <span class="ed-year ed-year--now">2026</span>
+          <div>
+            <strong>Electricity Market Analyst</strong>
+            <span class="ed-org">Unidad de Transacciones · since September</span>
+            <details>
+              <summary>What I do</summary>
+              <ul>
               <li>Validation of fuel inventories and prices declared by the thermal plants operating in the wholesale market.</li>
               <li>Development of the indexation procedure for non-fuel variable costs of wholesale market participants.</li>
               <li>Data analysis and projections of primary-resource performance over time, following operational planning, to meet national demand.</li>
               <li>Validation of the distribution companies' electrical network models for the start of the retail market (distributed generation).</li>
             </ul>
-          </article>
-
-          <article class="exp">
-            <p class="exp-when">Jan – Aug 2026</p>
-            <h5>Operations Engineering Analyst</h5>
-            <p class="exp-org">Delsur (Grupo EPM) · San Salvador</p>
-            <ul>
+            </details>
+          </div>
+        </li>
+        <li>
+          <span class="ed-year">2026</span>
+          <div>
+            <strong>Operations Engineering Analyst</strong>
+            <span class="ed-org">Delsur (Grupo EPM) · Jan – Aug</span>
+            <details>
+              <summary>What I did</summary>
+              <ul>
               <li>Machine-learning demand forecasts for look-ahead operation, anticipating load conditions that compromise protection coordination and backing primary and alternate setting updates under load-transfer scenarios.</li>
               <li>Network simulation in OpenDSS and DIgSILENT PowerFactory to verify compliance with SIGET distribution service-quality standards.</li>
               <li>Switching maneuvers for field work, validated automatically by modeling the network as a graph: radiality, connectivity and sequence checked before execution.</li>
               <li>Technical reports and executive dashboards on operational performance and planning improvements.</li>
             </ul>
-          </article>
-
-          <article class="exp">
-            <p class="exp-when">Jan – Dec 2025</p>
-            <h5>Operations Technology Analyst (SCADA/OT)</h5>
-            <p class="exp-org">Delsur (Grupo EPM) · San Salvador</p>
-            <ul>
+            </details>
+          </div>
+        </li>
+        <li>
+          <span class="ed-year">2025</span>
+          <div>
+            <strong>Operations Technology Analyst (SCADA/OT)</strong>
+            <span class="ed-org">Delsur (Grupo EPM) · Jan – Dec</span>
+            <details>
+              <summary>What I did</summary>
+              <ul>
               <li>Genetic-algorithm planner for RF concentrator placement that cut planning time <strong>from weeks to hours</strong>.</li>
               <li>SCADA configuration and modeling of IEDs, RTUs and multi-vendor BESS (SEL, Siemens, ABB, Schneider, NOJA, Huawei) over DNP3 and ICCP.</li>
               <li>Validation and reconciliation of operational data across SCADA, the real-time database and auxiliary systems; ETL flows (Python, SQL, Bash, Power Automate) and Power BI / Tableau dashboards.</li>
               <li>Subnet PowerSYSTEM Center administration for IED oscillography extraction and analysis.</li>
             </ul>
-          </article>
+            </details>
+          </div>
+        </li>
+      </ol>
 
-          <h4 class="exp-sub">Also</h4>
-          <ul class="rows rows-tight">
+      <details class="ed-more">
+        <summary>Education, skills, certifications and earlier roles</summary>
+        <div class="ed-more-grid">
+          <div>
+            <h3>Education</h3>
+            <ul class="rows rows-tight">
+            <li class="row"><span class="row-when">In progress</span><span class="row-what">MSc in Data Science</span><span class="row-where">UOC · Spain (online)</span></li>
+            <li class="row"><span class="row-when">2019 – 2023</span><span class="row-what">BSc Electrical Engineering · Best Graduate of 2023 (ASIA award)</span><span class="row-where">Universidad Don Bosco</span></li>
+            <li class="row"><span class="row-when">2017 – 2018</span><span class="row-what">Electronics Engineering Technician</span><span class="row-where">Universidad Don Bosco</span></li>
+          </ul>
+            <h3>Earlier roles</h3>
+            <ul class="rows rows-tight">
             <li class="row"><span class="row-when">2024</span><span class="row-what">Cyber-physical systems specialist</span><span class="row-where">SARA Robotics</span></li>
             <li class="row"><span class="row-when">2024</span><span class="row-what">R&amp;D engineer, telecommunications</span><span class="row-where">SelfNET</span></li>
             <li class="row"><span class="row-when">2022 – 2025</span><span class="row-what">Researcher: embedded systems, environmental modeling, deep learning</span><span class="row-where">Observatorio Micro-Macro</span></li>
             <li class="row"><span class="row-when">2020 – 2024</span><span class="row-what">Instructor: circuits, electromagnetism, electronics</span><span class="row-where">UDB · FEPADE · Jóvenes Talento</span></li>
           </ul>
-        </div>
-
-        <div class="exp-col">
-          <h4 class="exp-sub">Education</h4>
-          <ul class="rows rows-tight">
-            <li class="row"><span class="row-when">In progress</span><span class="row-what">MSc in Data Science</span><span class="row-where">UOC · Spain (online)</span></li>
-            <li class="row"><span class="row-when">2019 – 2023</span><span class="row-what">BSc Electrical Engineering · Best Graduate of 2023 (ASIA award)</span><span class="row-where">Universidad Don Bosco</span></li>
-            <li class="row"><span class="row-when">2017 – 2018</span><span class="row-what">Electronics Engineering Technician</span><span class="row-where">Universidad Don Bosco</span></li>
-          </ul>
-
-          <h4 class="exp-sub">Skills</h4>
-          <dl class="skills">
+          </div>
+          <div>
+            <h3>Skills</h3>
+            <dl class="skills">
             <div><dt>Power systems</dt><dd><ul class="stack"><li>DIgSILENT PowerFactory</li><li>OpenDSS</li><li>WindMil</li><li>ASPEN</li><li>Load flow</li><li>Short circuit</li><li>Protection coordination</li><li>Service quality (SIGET)</li></ul></dd></div>
             <div><dt>Planning &amp; forecasting</dt><dd><ul class="stack"><li>Demand forecasting</li><li>Time series</li><li>Econometrics</li><li>Scenario analysis</li><li>Electricity markets</li></ul></dd></div>
             <div><dt>Optimization &amp; AI</dt><dd><ul class="stack"><li>Genetic algorithms</li><li>NSGA-II</li><li>Graph models</li><li>GNN</li><li>Machine learning</li></ul></dd></div>
@@ -528,9 +316,8 @@
             <div><dt>SCADA &amp; OT</dt><dd><ul class="stack"><li>Minsait ACS PRISM</li><li>IEDs</li><li>RTUs</li><li>BESS</li><li>DNP3</li><li>ICCP</li><li>Modbus</li><li>COMTRADE</li><li>GE MDS Orbit</li></ul></dd></div>
             <div><dt>Languages</dt><dd>Spanish (native) · English C1 (EF SET)</dd></div>
           </dl>
-
-          <h4 class="exp-sub">Selected certifications</h4>
-          <ul class="rows rows-tight">
+            <h3>Selected certifications</h3>
+            <ul class="rows rows-tight">
             <li class="row"><span class="row-when">2026</span><span class="row-what">Electricity Markets &amp; Economic Dispatch</span><span class="row-where">INEL</span></li>
             <li class="row"><span class="row-when">2026</span><span class="row-what">Distribution System Planning (30 h)</span><span class="row-where">INEL</span></li>
             <li class="row"><span class="row-when">2026</span><span class="row-what">Industrial Wireless Telemetry, MDS Orbit</span><span class="row-where">GE Vernova</span></li>
@@ -541,141 +328,89 @@
             <li class="row"><span class="row-when">2024</span><span class="row-what">Machine Learning on Low-Power Devices</span><span class="row-where">ICTP · Italy</span></li>
             <li class="row"><span class="row-when">2023</span><span class="row-what">ICTP-IAEA School on FPGA-based SoC</span><span class="row-where">ICTP · Italy</span></li>
           </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <aside id="publications" class="ed-research">
+      <span class="ed-num ed-num--sm" aria-hidden="true">03</span>
+      <h2>Research</h2>
+      <p>Eight peer-reviewed papers since 2022, on near-space missions, LoRa propagation, electromobility policy and deep learning.</p>
+      <p class="ed-research-links">
+        <a href="https://scholar.google.com/citations?user=0HbWf_4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://orcid.org/0000-0002-7686-5065" target="_blank" rel="noopener">ORCID</a>
+      </p>
+      <details class="ed-papers">
+        <summary>All eight papers</summary>
+        <ol>
+          <li><span class="pp-year">2025</span><a href="https://doi.org/10.1109/CONESCAPAN67936.2025.11229727" target="_blank" rel="noopener">Design and Simulation of a COTS-Based Electrical Power System for High-Altitude Balloon Missions</a><span class="pp-venue">IEEE CONESCAPAN 2025</span></li>
+          <li><span class="pp-year">2025</span><a href="https://doi.org/10.1109/CONESCAPAN67936.2025.11229787" target="_blank" rel="noopener">Effects of Ionization and Volcanic Activity on LoRa Communications in the 915 MHz Band</a><span class="pp-venue">IEEE CONESCAPAN 2025</span></li>
+          <li><span class="pp-year">2025</span><a href="https://doi.org/10.15439/2024R71" target="_blank" rel="noopener">Eco Buddy: A Novel Robotic Platform for Automatic Waste Classification using Computer Vision and IoT</a><span class="pp-venue">Annals of Computer Science and Information Systems</span></li>
+          <li><span class="pp-year">2024</span><a href="https://doi.org/10.1109/CONCAPAN63470.2024.10933892" target="_blank" rel="noopener">Advancing Electromobility in Central America: An Analysis of Policies and Regulations</a><span class="pp-venue">IEEE CONCAPAN XLII</span></li>
+          <li><span class="pp-year">2024</span><a href="https://doi.org/10.1109/CONCAPAN63470.2024.10933890" target="_blank" rel="noopener">Estimation of Operation Areas and Environmental Parameters for High-Altitude Balloon Missions</a><span class="pp-venue">IEEE CONCAPAN XLII</span></li>
+          <li><span class="pp-year">2024</span><a href="https://doi.org/10.1109/CONCAPAN63470.2024.10933829" target="_blank" rel="noopener">Harnessing Artificial Intelligence in Education: Innovations, Opportunities, and Challenges</a><span class="pp-venue">IEEE CONCAPAN XLII</span></li>
+          <li><span class="pp-year">2023</span><a href="https://doi.org/10.1109/CONCAPANXLI59599.2023.10517562" target="_blank" rel="noopener">Estimation of Shade Levels in Coffee Cultivation Using Segmentation Methods and Deep Learning</a><span class="pp-venue">IEEE CONCAPAN XLI</span></li>
+          <li><span class="pp-year">2022</span><a href="https://doi.org/10.1109/CONESCAPAN56456.2022.9959735" target="_blank" rel="noopener">Selección de Antenas UHF para una Misión Near-Space en un HAB y las frecuencias reguladas</a><span class="pp-venue">IEEE CONESCAPAN 2022</span></li>
+        </ol>
+      </details>
+    </aside>
+  </section>
+
+  <!-- ============ 04 · BLOG & NEWS ============
+       The build writes the home list between the ARTICLES markers. With
+       HOME_LIMIT = 0 in scripts/build.mjs it writes the empty state, so the
+       section is in place but empty until new posts are worth showing. -->
+  <section class="ed-blog" id="writing">
+    <div class="ed-wrap ed-blog-inner">
+      <div class="ed-sec-head">
+        <span class="ed-num" aria-hidden="true">04</span>
+        <div>
+          <h2>Blog &amp; News</h2>
+          <p>Notes on electricity markets, smart grids and applied AI.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ PUBLICATIONS ============
-       Mirrors the ORCID record at 0000-0002-7686-5065. Every row carries a
-       resolvable DOI; if a new paper has none yet, leave the cell showing the
-       venue only rather than linking somewhere that 404s. -->
-  <section class="section sec-flush" id="publications">
-    <div class="band">
-      <div class="wrap band-inner">
-        <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label"><span class="band-num">03</span>Research</h2>
-      </div>
-    </div>
-
-    <div class="wrap pubs-body">
-      <div class="pubs-head">
-        <h3 class="pubs-title">Conference papers</h3>
-        <p class="section-sub">Peer-reviewed work. Full record and citations on <a href="https://scholar.google.com/citations?user=0HbWf_4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
-      </div>
-
-      <div class="table-scroll">
-        <table class="pubs">
-          <caption class="visually-hidden">Conference papers by year, with venue and DOI</caption>
-          <thead>
-            <tr>
-              <th scope="col">Title</th>
-              <th scope="col" class="pc-year">Year</th>
-              <th scope="col">Conference</th>
-              <th scope="col">DOI</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Design and Simulation of a COTS-Based Electrical Power System for High-Altitude Balloon Missions</th>
-              <td class="pc-year">2025</td>
-              <td class="pc-venue">IEEE CONESCAPAN 2025</td>
-              <td class="pc-doi"><a href="https://doi.org/10.1109/CONESCAPAN67936.2025.11229727" target="_blank" rel="noopener">10.1109/CONESCAPAN67936.2025.11229727</a></td>
-            </tr>
-            <tr>
-              <th scope="row">Effects of Ionization and Volcanic Activity on LoRa Communications in the 915 MHz Band</th>
-              <td class="pc-year">2025</td>
-              <td class="pc-venue">IEEE CONESCAPAN 2025</td>
-              <td class="pc-doi"><a href="https://doi.org/10.1109/CONESCAPAN67936.2025.11229787" target="_blank" rel="noopener">10.1109/CONESCAPAN67936.2025.11229787</a></td>
-            </tr>
-            <tr>
-              <th scope="row">Eco Buddy: A Novel Robotic Platform for Automatic Waste Classification using Computer Vision and IoT</th>
-              <td class="pc-year">2025</td>
-              <td class="pc-venue">Annals of Computer Science and Information Systems</td>
-              <td class="pc-doi"><a href="https://doi.org/10.15439/2024R71" target="_blank" rel="noopener">10.15439/2024R71</a></td>
-            </tr>
-            <tr>
-              <th scope="row">Advancing Electromobility in Central America: An Analysis of Policies and Regulations</th>
-              <td class="pc-year">2024</td>
-              <td class="pc-venue">IEEE CONCAPAN XLII</td>
-              <td class="pc-doi"><a href="https://doi.org/10.1109/CONCAPAN63470.2024.10933892" target="_blank" rel="noopener">10.1109/CONCAPAN63470.2024.10933892</a></td>
-            </tr>
-            <tr>
-              <th scope="row">Estimation of Operation Areas and Environmental Parameters for High-Altitude Balloon Missions</th>
-              <td class="pc-year">2024</td>
-              <td class="pc-venue">IEEE CONCAPAN XLII</td>
-              <td class="pc-doi"><a href="https://doi.org/10.1109/CONCAPAN63470.2024.10933890" target="_blank" rel="noopener">10.1109/CONCAPAN63470.2024.10933890</a></td>
-            </tr>
-            <tr>
-              <th scope="row">Harnessing Artificial Intelligence in Education: Innovations, Opportunities, and Challenges</th>
-              <td class="pc-year">2024</td>
-              <td class="pc-venue">IEEE CONCAPAN XLII</td>
-              <td class="pc-doi"><a href="https://doi.org/10.1109/CONCAPAN63470.2024.10933829" target="_blank" rel="noopener">10.1109/CONCAPAN63470.2024.10933829</a></td>
-            </tr>
-            <tr>
-              <th scope="row">Estimation of Shade Levels in Coffee Cultivation Using Segmentation Methods and Deep Learning</th>
-              <td class="pc-year">2023</td>
-              <td class="pc-venue">IEEE CONCAPAN XLI</td>
-              <td class="pc-doi"><a href="https://doi.org/10.1109/CONCAPANXLI59599.2023.10517562" target="_blank" rel="noopener">10.1109/CONCAPANXLI59599.2023.10517562</a></td>
-            </tr>
-            <tr>
-              <th scope="row">Selección de Antenas UHF para una Misión Near-Space en un HAB y las frecuencias reguladas</th>
-              <td class="pc-year">2022</td>
-              <td class="pc-venue">IEEE CONESCAPAN 2022</td>
-              <td class="pc-doi"><a href="https://doi.org/10.1109/CONESCAPAN56456.2022.9959735" target="_blank" rel="noopener">10.1109/CONESCAPAN56456.2022.9959735</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WRITING ============
-       HIDDEN for now (the `hidden` attribute below): kept in the page only
-       because the build injects the article list between the ARTICLES
-       markers and fails without them. Remove `hidden` and restore the
-       "04 Blog & News" link in the side nav to bring it back.
-       The list between the ARTICLES markers is GENERATED by scripts/build.mjs
-       from content/*.md — anything you type there is overwritten on the next
-       deploy. Add an article by adding a markdown file, not by editing this. -->
-  <section class="section sec-flush" id="writing" hidden>
-    <div class="band">
-      <div class="wrap band-inner">
-        <span class="band-dot" aria-hidden="true"></span>
-        <h2 class="band-label"><span class="band-num">04</span>Blog &amp; News</h2>
-      </div>
-    </div>
-
-    <div class="wrap writing-body">
-      <div class="writing-head">
-        <h3 class="writing-title">Latest posts</h3>
-        <p class="section-sub">Short technical pieces and analysis. </p>
-      </div>
-
+      <div class="ed-blog-list">
       <!-- ARTICLES:START -->
       <p class="articles-empty">Nothing published yet.</p>
       <!-- ARTICLES:END -->
+      </div>
     </div>
   </section>
-
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-inner">
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer class="ed-foot" id="contact">
+  <div class="ed-wrap ed-foot-inner">
+    <a class="ed-mail" href="mailto:jaldana.aguilar@ieee.org">jaldana.aguilar@ieee.org</a>
+    <ul class="ed-social">
+      <li><a href="https://linkedin.com/in/scitechlab" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+        <span>LinkedIn</span>
+      </a></li>
+      <li><a href="https://github.com/scitechlab-dev" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+        <span>GitHub</span>
+      </a></li>
+      <li><a href="https://scholar.google.com/citations?user=0HbWf_4AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" /></svg>
+        <span>Scholar</span>
+      </a></li>
+      <li><a href="https://orcid.org/0000-0002-7686-5065" target="_blank" rel="noopener" aria-label="ORCID">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" /></svg>
+        <span>ORCID</span>
+      </a></li>
+    </ul>
+  </div>
+  <div class="ed-wrap ed-foot-meta">
     <span>Josué Aldana-Aguilar</span>
     <!-- The separator is the way in to /bitacora, the private working
-         document. It carries no styling of its own, so it reads as the
-         punctuation it looks like; the page behind it is encrypted and asks
-         for a password, which is what actually keeps it private. -->
-    <span class="footer-meta">San Salvador <a class="footer-dot" href="/bitacora"
-      rel="nofollow" aria-label="Bitácora">·</a> <span id="year"></span></span>
+         document. It reads as punctuation; the page behind it is encrypted. -->
+    <span>San Salvador <a class="footer-dot" href="/bitacora" rel="nofollow" aria-label="Bitácora">·</a> <span id="year"></span></span>
   </div>
 </footer>
 
-</div><!-- /.content -->
-</div><!-- /.layout -->
-
-<script src="assets/main.js?v=11"></script>
+<script src="assets/main.js?v=12"></script>
 <script>
 /* Ends the intro: hold the finished name for a second, fade, then hand the
    page back. A click or a key skips straight to the fade. */
@@ -694,25 +429,6 @@
   setTimeout(end, total);
   document.getElementById('intro').addEventListener('click', end);
   addEventListener('keydown', end, { once: true });
-})();
-</script>
-<script>
-/* Plays the signal-chain diagram once, the first time it enters the
-   viewport. Kept separate from assets/main.js on purpose. */
-(function () {
-  var hd = document.querySelector('.signal-diagram .hd');
-  if (!hd) return;
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
-        hd.classList.add('play');
-        io.disconnect();
-      }
-    }, { threshold: .35 });
-    io.observe(hd);
-  } else {
-    hd.classList.add('play');
-  }
 })();
 </script>
 </body>

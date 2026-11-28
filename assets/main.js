@@ -89,19 +89,71 @@ if (copyBtn && navigator.clipboard) {
   });
 }
 
-// ---- Side column: mark the section in view ----
-// Home page only. Sets aria-current on the matching side-nav link so the
-// reader always sees where they are; without JS the links simply work.
-const sideLinks = document.querySelectorAll('.side-nav a[href^="#"]');
-if (sideLinks.length && 'IntersectionObserver' in window) {
-  const byId = new Map();
-  sideLinks.forEach(a => byId.set(a.getAttribute('href').slice(1), a));
-  const spy = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      sideLinks.forEach(a => a.removeAttribute('aria-current'));
-      byId.get(e.target.id)?.setAttribute('aria-current', 'true');
-    }
-  }, { rootMargin: '-35% 0px -60% 0px' });
-  byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+// ---- Projects: the animated figure follows the list ----
+// Home page only. Each project has a scene in one SVG; the list on the right
+// selects it. It advances by itself every DUR ms, but only while the section
+// is on screen and the pointer/focus is not inside it. With reduced motion it
+// never advances and the scenes show their finished state; clicks still work.
+const pj = document.querySelector('[data-pj]');
+if (pj) {
+  const DUR = 7000;
+  const fig = pj.querySelector('.pj-fig');
+  const items = [...pj.querySelectorAll('.pj-item')];
+  const scenes = [...fig.querySelectorAll('.scene')];
+  const cap = fig.querySelector('[data-pj-cap]');
+  const motion = fig.querySelector('[data-pj-motion]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pj.style.setProperty('--pj-dur', DUR + 'ms');
+
+  let current = 0, timer = null, startedAt = 0, remaining = DUR;
+  const holds = new Set(['offscreen']);
+
+  const show = (n) => {
+    current = n;
+    fig.dataset.active = String(n);
+    items.forEach((el, k) => {
+      const on = k === n;
+      el.classList.toggle('is-on', on);
+      el.querySelector('.pj-btn').setAttribute('aria-pressed', String(on));
+    });
+    cap.textContent = items[n].querySelector('.pj-btn').dataset.cap;
+    if (reduce) return;
+    scenes.forEach(sc => sc.classList.remove('run'));
+    void scenes[n].getBoundingClientRect();   // restart the scene's CSS animations
+    scenes[n].classList.add('run');
+    if (n === 2 && motion && motion.beginElementAt) motion.beginElementAt(1.8);
+  };
+
+  const arm = () => {
+    clearTimeout(timer);
+    if (reduce || holds.size) return;
+    startedAt = performance.now();
+    timer = setTimeout(() => { remaining = DUR; show((current + 1) % items.length); arm(); }, remaining);
+  };
+  const hold = (why) => {
+    if (!holds.size && !reduce) remaining = Math.max(0, remaining - (performance.now() - startedAt));
+    holds.add(why); clearTimeout(timer); pj.dataset.paused = '';
+  };
+  const release = (why) => {
+    holds.delete(why);
+    if (!holds.size) { delete pj.dataset.paused; arm(); }
+  };
+
+  items.forEach((el, k) => el.querySelector('.pj-btn').addEventListener('click', () => {
+    if (k !== current) { show(k); remaining = DUR; }
+  }));
+  pj.addEventListener('pointerenter', () => hold('pointer'));
+  pj.addEventListener('pointerleave', () => release('pointer'));
+  pj.addEventListener('focusin', () => hold('focus'));
+  pj.addEventListener('focusout', e => { if (!pj.contains(e.relatedTarget)) release('focus'); });
+
+  if ('IntersectionObserver' in window) {
+    let first = true;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (first) { first = false; show(current); }
+        release('offscreen');
+      } else hold('offscreen');
+    }, { threshold: 0.3 }).observe(fig);
+  } else { show(0); release('offscreen'); }
 }

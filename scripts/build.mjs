@@ -69,8 +69,10 @@ const KATEX_VERSION = require('katex/package.json').version;
  */
 const STATIC = ['assets', '_headers', 'robots.txt'];
 
-/** How many of the most recent articles the home page lists. */
-const HOME_LIMIT = 4;
+/** How many of the most recent articles the home page lists. 0 keeps the
+ *  home Blog & News section empty (and hides the "All writing" link) while
+ *  the articles themselves stay published under /articles/. */
+const HOME_LIMIT = 0;
 
 const START = '<!-- ARTICLES:START -->';
 const END = '<!-- ARTICLES:END -->';
@@ -851,7 +853,7 @@ async function main() {
   const pad = found[1];
   const recent = posts.slice(0, HOME_LIMIT);
   let block = articleList(recent, { hrefPrefix: 'articles/', pad });
-  if (posts.length > recent.length) {
+  if (HOME_LIMIT > 0 && posts.length > recent.length) {
     block +=
       `\n${pad}<p class="articles-more"><a href="articles/">All writing <span aria-hidden="true">→</span></a></p>`;
   }
