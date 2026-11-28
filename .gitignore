@@ -22,3 +22,9 @@ __pycache__/
 # en ningún otro archivo del repositorio.
 /privado/*
 !/privado/*.enc.json
+
+# LaTeX build artifacts
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.pdf

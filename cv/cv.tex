@@ -1,0 +1,165 @@
+% CV - Planificacion y Programacion de la Operacion / Mercado Electrico
+% Josue Romeo Aldana Aguilar - 2 paginas
+% VERSION PUBLICA: sin telefono ni referencias. Se compila a
+% assets/cv-josue-aldana.pdf (ver cv/README en el README principal):
+%   cd cv && pdflatex -interaction=nonstopmode cv.tex && cp cv.pdf ../assets/cv-josue-aldana.pdf
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[left=0.68in,top=0.55in,right=0.68in,bottom=0.55in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{navyblue}{RGB}{0,54,123}
+\definecolor{graytext}{RGB}{80,80,80}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=navyblue,
+  pdftitle={CV - Josué Romeo Aldana Aguilar}, pdfauthor={Josué Romeo Aldana Aguilar}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\large\bfseries\color{navyblue}}{}{0em}{}[\vspace{-4pt}\titlerule]
+\titlespacing{\section}{0pt}{10pt}{5pt}
+
+\setlist[itemize]{leftmargin=0.22in,itemsep=2.5pt,parsep=0pt,topsep=4pt}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{4pt}
+  \textbf{#1} \hfill \textbf{#2} \\
+  \textit{\color{graytext}#3} \hfill \textit{\color{graytext}#4}
+  \vspace{-6pt}
+}
+
+\newcommand{\skillrow}[2]{\textbf{#1:} #2\par\vspace{4pt}}
+
+\begin{document}
+\pagestyle{empty}
+
+%----------ENCABEZADO----------
+\begin{center}
+    {\LARGE\bfseries\color{navyblue} Josué Romeo Aldana Aguilar} \\
+    \vspace{5pt}
+    San Salvador, El Salvador $|$ \href{mailto:jaldana.aguilar@ieee.org}{jaldana.aguilar@ieee.org} $|$ \href{https://jaldana.io}{jaldana.io} \\
+    \vspace{2pt}
+    \href{https://www.linkedin.com/in/scitechlab}{LinkedIn: scitechlab} $|$ \href{https://github.com/scitechlab-dev}{GitHub: scitechlab-dev} $|$ ORCID: \href{https://orcid.org/0000-0002-7686-5065}{0000-0002-7686-5065}
+\end{center}
+\vspace{-4pt}
+
+%----------RESUMEN----------
+\section{Resumen Profesional}
+Ingeniero Eléctrico con experiencia en operación y análisis de sistemas de distribución, orientado a la planificación de la operación en sus distintos horizontes. Desarrollo de pronósticos de demanda con machine learning y análisis prospectivo de condiciones operativas para anticipar restricciones del sistema y sustentar decisiones técnicas. Formación especializada en planificación de sistemas de distribución, coordinación de protecciones y optimización computacional, con manejo de DIgSILENT PowerFactory. Administración y validación de información técnica operativa en sistemas SCADA, asegurando su calidad y disponibilidad. Automatización de flujos ETL y elaboración de reportes e informes técnicos con Python, SQL, Power BI y Tableau.
+
+%----------EXPERIENCIA----------
+\section{Experiencia Profesional}
+
+\resumeSubheading
+  {Delsur (Grupo EPM)}{Actualidad}
+  {Analista de Operación de la Red}{San Salvador, El Salvador}
+\begin{itemize}
+    \item Desarrollo de modelos de pronóstico de demanda con machine learning para el análisis prospectivo de la operación, anticipando condiciones de carga que comprometen la coordinación de protecciones y sustentando la actualización de ajustes primarios y alternativos ante escenarios de transferencia de carga.
+    \item Simulación de la red en OpenDSS y DIgSILENT PowerFactory para verificar el cumplimiento de las Normas de Calidad del Servicio de los Sistemas de Distribución emitidas por la SIGET.
+    \item Elaboración de maniobras para trabajos eléctricos y automatización de su validación mediante el modelado de la red como grafo, verificando radialidad, conectividad y secuencia antes de la ejecución.
+    \item Administración de la información técnica utilizada en los análisis de planificación, asegurando calidad, consistencia y disponibilidad de los datos.
+    \item Elaboración de informes técnicos y tableros ejecutivos sobre desempeño operativo y proyectos de mejora de los procesos de planificación.
+\end{itemize}
+
+\resumeSubheading
+  {Delsur (Grupo EPM)}{2025}
+  {Analista de Tecnología de Operaciones (SCADA/OT)}{San Salvador, El Salvador}
+\begin{itemize}
+    \item Solución basada en algoritmos genéticos para la planificación y ubicación óptima de concentradores de radiofrecuencia, reduciendo el tiempo de planificación de semanas a horas.
+    \item Administración de software Subnet Power System Center para la extracción y análisis de oscilografías de IEDs.
+    \item Administración de la información técnica operativa: validación, depuración y conciliación de datos entre SCADA, base de datos en tiempo real y sistemas auxiliares.
+    \item Implementación de flujos ETL (Python, SQL, Bash, Power Automate) y tableros en Power BI y Tableau para reportes periódicos e indicadores de gestión.
+    \item Configuración y modelado en SCADA de IEDs, RTUs, sistemas BESS multifabricante (SEL, Siemens, ABB, Schneider, NOJA, Huawei) con protocolos DNP3 e ICCP.
+\end{itemize}
+
+%----------EDUCACIÓN----------
+\section{Educación}
+\resumeSubheading
+  {Máster Universitario en Ciencia de Datos}{En curso}
+  {Universitat Oberta de Catalunya (UOC)}{España -- En línea}
+\begin{itemize}
+    \item Análisis de grandes volúmenes de datos, machine learning, estadística avanzada y visualización.
+\end{itemize}
+\resumeSubheading
+  {Curso: Inteligencia Artificial aplicada a Ingeniería Eléctrica}{Sep. 2026 -- En curso}
+  {Instituto de Energía Eléctrica, Universidad Nacional de San Juan (UNSJ-IIE)}{Argentina}
+\begin{itemize}
+    \item Proyecto de investigación: localización de fallas en redes de distribución con redes neuronales de grafos (GNN).
+\end{itemize}
+\resumeSubheading
+  {Ingeniería Eléctrica}{2019 -- 2023}
+  {Universidad Don Bosco}{San Salvador, El Salvador}
+\begin{itemize}
+    \item Mejor Graduado de la Generación 2023 (Reconocimiento ASIA) $|$ Promedio 8.5/10.0.
+    \item Formación en sistemas de potencia, protecciones eléctricas y redes de distribución.
+\end{itemize}
+\resumeSubheading
+  {Técnico en Ingeniería Electrónica}{2017 -- 2018}
+  {Universidad Don Bosco}{San Salvador, El Salvador}
+\begin{itemize}
+    \item Promedio 8.7/10.0 $|$ Automatización, electrónica e instrumentación aplicada.
+\end{itemize}
+\vspace{2pt}
+
+\newpage
+%----------HABILIDADES----------
+\section{Habilidades Técnicas}
+\vspace{2pt}
+
+\skillrow{Planificación y pronósticos}{pronóstico de demanda (regresión, métodos econométricos, machine learning), series temporales, análisis prospectivo de escenarios, horizontes de planificación, índices de desempeño, mercados eléctricos y despacho económico}
+\skillrow{Simulación y sistemas de potencia}{DIgSILENT PowerFactory, OpenDSS, WindMil, Aspen; flujos de carga, cortocircuito, coordinación de protecciones, análisis de calidad del servicio y cumplimiento normativo (SIGET)}
+\skillrow{Optimización y modelado}{optimización computacional aplicada a sistemas de potencia, algoritmos genéticos (NSGA-II), modelado de redes como grafos, redes neuronales de grafos (GNN), análisis de topología y conectividad}
+\skillrow{Programación y datos}{Python (Pandas, NumPy, Scikit-learn, NetworkX, Matplotlib), SQL, MATLAB, Bash, C/C++, pipelines ETL, modelado y calidad de datos}
+\skillrow{BI y reportería}{Power BI, Tableau, Power Automate, informes técnicos y presentaciones ejecutivas}
+\skillrow{SCADA y sistemas de operación}{Minsait ACS PRISM, Subnet Power System Center, IEDs, RTUs y BESS multifabricante (SEL, Siemens, ABB, Schneider, NOJA, Huawei), DNP3, ICCP, Modbus, oscilografías COMTRADE/CEV, GE MDS Orbit}
+
+%----------EXPERIENCIA COMPLEMENTARIA----------
+\section{Experiencia Complementaria}
+\vspace{2pt}
+
+\skillrow{SARA Robotics -- Especialista en Sistemas Ciberfísicos (2024)}{integración de soluciones de automatización industrial con sensores, control, telemetría e IoT}
+\skillrow{SelfNET -- Ingeniero de I+D (2024)}{análisis de requerimientos, pruebas de laboratorio y documentación técnica en telecomunicaciones}
+\skillrow{Observatorio Micro-Macro -- Investigador (2022 -- 2025)}{sistemas embebidos, modelado de variables ambientales y aplicación de deep learning al análisis de datos}
+\skillrow{Universidad Don Bosco, FEPADE y Jóvenes Talento -- Instructor (2020 -- 2024)}{docencia en análisis de circuitos, electromagnetismo y electrónica; elaboración de material técnico}
+
+%----------CERTIFICACIONES----------
+\section{Certificaciones y Capacitación Profesional}
+\begin{itemize}
+    \item \textbf{Curso de Especialización en Mercados Eléctricos y Despacho Económico} $|$ INEL \hfill 2026
+    \item \textbf{Curso de Especialización en Planificación de Sistemas de Distribución} $|$ INEL, 30 h \hfill 2026
+    \item \textbf{OT Radio Communications for Industrial Systems (MDS Orbit)} $|$ GE Vernova, El Salvador \hfill 2026
+    \item \textbf{ePWRS 115: Power System Faults} $|$ SEL \hfill 2026
+    \item \textbf{Fundamentos de Protecciones Eléctricas} $|$ INEL, 30 h \hfill 2026
+    \item \textbf{Análisis de Sistemas Eléctricos con DIgSILENT PowerFactory} $|$ INEL, 18 h \hfill 2025
+    \item \textbf{SEL University -- Protection \& Relay Training Program} $|$ SEL, 18+ PDH \hfill 2025
+    \item \textbf{Computational Optimization for Electric Power System Problems} $|$ UTP, Colombia \hfill 2025
+    \item \textbf{Fundamentos de la Investigación Científica} $|$ CONACYT, El Salvador \hfill 2025
+    \item \textbf{Workshop on Machine Learning on Low-Power Devices} $|$ ICTP, Italia \hfill 2024
+\end{itemize}
+
+%----------PUBLICACIONES----------
+\section{Publicaciones (Revisadas por Pares IEEE)}
+\small
+\begin{itemize}
+    \item "Advancing Electromobility in Central America: An Analysis of Policies and Regulations," \textit{IEEE CONCAPAN XLII}, Costa Rica, 2024.
+    \item "Estimation of Operation Areas and Environmental Parameters for High-Altitude Balloon Missions," \textit{IEEE CONCAPAN XLII}, Costa Rica, 2024.
+    \item "Design and Simulation of a COTS-Based Electrical Power System for High-Altitude Balloon Missions," \textit{IEEE CONESCAPAN}, Honduras, 2025.
+    \item "Effects of Ionization and Volcanic Activity on LoRa Communications in the 915 MHz Band," \textit{IEEE CONESCAPAN}, Honduras, 2025.
+    \item "Estimation of Shade Levels in Coffee Cultivation Using Segmentation Methods and Deep Learning," \textit{IEEE CONCAPAN XLI}, Honduras, 2023.
+    \item "UHF Antenna Selection for Near-Space HAB Mission and Regulated Frequencies," \textit{IEEE CONESCAPAN}, El Salvador, 2022.
+\end{itemize}
+\normalsize
+
+%----------IDIOMAS----------
+\section{Idiomas}
+\vspace{2pt}
+\textbf{Idiomas:} Español (nativo) $|$ Inglés C1 -- Competencia Profesional (EF SET) \hfill \textit{Referencias disponibles a solicitud.}
+
+\end{document}
