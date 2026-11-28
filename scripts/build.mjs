@@ -39,7 +39,7 @@ const DIST = path.join(ROOT, 'dist');
 const OUT_DIR = path.join(DIST, 'articles');
 const TPL_DIR = path.join(ROOT, 'scripts', 'templates');
 const INDEX = path.join(ROOT, 'index.html');
-const SITE = 'https://scitechlab-dev.com';
+const SITE = 'https://jaldana.io';
 
 /** Standalone pages that are not articles — pages/*.md becomes /<slug>. */
 const PAGES_DIR = path.join(ROOT, 'pages');
@@ -67,12 +67,13 @@ const KATEX_VERSION = require('katex/package.json').version;
  * it here — a deliberate speed bump, since the whole safety of the setup rests
  * on this list staying short and explicit.
  */
-const STATIC = ['assets', '_headers', 'robots.txt'];
+const STATIC = ['assets', '_headers', 'robots.txt', 'admin'];
 
-/** How many of the most recent articles the home page lists. 0 keeps the
- *  home Blog & News section empty (and hides the "All writing" link) while
- *  the articles themselves stay published under /articles/. */
-const HOME_LIMIT = 0;
+/** How many of the most recent Blog & News posts the home page lists. Only
+ *  posts under content/blog/ (written in the /admin editor) count; the older
+ *  articles stay published under /articles/ but never reach the home page. */
+const HOME_LIMIT = 4;
+const HOME_DIR = 'blog/';
 
 const START = '<!-- ARTICLES:START -->';
 const END = '<!-- ARTICLES:END -->';
@@ -851,9 +852,10 @@ async function main() {
   }
 
   const pad = found[1];
-  const recent = posts.slice(0, HOME_LIMIT);
+  const homePosts = posts.filter((p) => p.file.split(path.sep).join('/').startsWith(HOME_DIR));
+  const recent = homePosts.slice(0, HOME_LIMIT);
   let block = articleList(recent, { hrefPrefix: 'articles/', pad });
-  if (HOME_LIMIT > 0 && posts.length > recent.length) {
+  if (homePosts.length > recent.length) {
     block +=
       `\n${pad}<p class="articles-more"><a href="articles/">All writing <span aria-hidden="true">→</span></a></p>`;
   }

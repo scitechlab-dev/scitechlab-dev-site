@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 
-Sitemap: https://scitechlab-dev.com/sitemap.xml
+Sitemap: https://jaldana.io/sitemap.xml
