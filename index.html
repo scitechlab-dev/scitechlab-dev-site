@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/style.css?v=28" />
+<link rel="stylesheet" href="assets/style.css?v=29" />
 </head>
 <body class="home ed">
 <!-- ============ INTRO ============
@@ -139,24 +139,45 @@
               <text class="lbl" x="250" y="236">P(FAULT)</text>
             </g>
 
-            <!-- scene 1 · RF gateway placement: terrain, two masts, the
-                 Fresnel zone drawing in, signal leaving the concentrator,
-                 measured links appearing on the path -->
+            <!-- scene 1 · RF gateway placement: one concentrator on its mast
+                 reaching field devices spread over two zones, point to
+                 multipoint. Coverage pulses out, each link comes up in turn,
+                 the device lights, then telemetry flows back to the gateway. -->
             <g class="scene scene-1">
-              <path class="st" d="M30 236 90 220 140 228 200 200 250 210 300 186 350 198 410 214 490 222" />
-              <path class="st faint" d="M30 250H490" />
-              <path class="st" d="M76 224 86 96 96 224M78 160H94M80 128H92" />
-              <path class="st" d="M424 216 434 100 444 216M426 160H442M428 130H440" />
-              <path class="st dashd" d="M86 96 434 100" />
-              <ellipse class="fres" pathLength="1" cx="260" cy="98" rx="174" ry="30" />
-              <path class="wave w1" d="M100 84a18 18 0 0 1 0 24" />
-              <path class="wave w2" d="M110 74a32 32 0 0 1 0 44" />
-              <path class="wave w3" d="M120 64a46 46 0 0 1 0 64" />
-              <circle class="meas m1" cx="200" cy="200" r="5" />
-              <circle class="meas m2" cx="300" cy="186" r="5" />
-              <circle class="meas m3" cx="350" cy="198" r="5" />
-              <text class="lbl" x="66" y="80">GW</text>
-              <text class="lbl" x="232" y="58">FRESNEL ZONE</text>
+              <path class="st faint" d="M20 256H500" />
+              <path class="st faint dashd" d="M260 40V256" />
+              <circle class="cov c1" cx="260" cy="78" r="40" />
+              <circle class="cov c2" cx="260" cy="78" r="40" />
+              <circle class="cov c3" cx="260" cy="78" r="40" />
+              <path class="lnk" pathLength="1" d="M260 78 70 150" style="--d:0.40s" />
+              <path class="pkt" pathLength="1" d="M70 150 260 78" style="--d:2.90s" />
+              <path class="lnk" pathLength="1" d="M260 78 112 206" style="--d:0.68s" />
+              <path class="pkt" pathLength="1" d="M112 206 260 78" style="--d:3.05s" />
+              <path class="lnk" pathLength="1" d="M260 78 58 236" style="--d:0.96s" />
+              <path class="pkt" pathLength="1" d="M58 236 260 78" style="--d:3.20s" />
+              <path class="lnk" pathLength="1" d="M260 78 170 112" style="--d:1.24s" />
+              <path class="pkt" pathLength="1" d="M170 112 260 78" style="--d:3.35s" />
+              <path class="lnk" pathLength="1" d="M260 78 352 100" style="--d:1.52s" />
+              <path class="pkt" pathLength="1" d="M352 100 260 78" style="--d:3.50s" />
+              <path class="lnk" pathLength="1" d="M260 78 420 146" style="--d:1.80s" />
+              <path class="pkt" pathLength="1" d="M420 146 260 78" style="--d:3.65s" />
+              <path class="lnk" pathLength="1" d="M260 78 462 206" style="--d:2.08s" />
+              <path class="pkt" pathLength="1" d="M462 206 260 78" style="--d:3.80s" />
+              <path class="lnk" pathLength="1" d="M260 78 404 238" style="--d:2.36s" />
+              <path class="pkt" pathLength="1" d="M404 238 260 78" style="--d:3.95s" />
+              <rect class="host" x="63" y="143" width="14" height="14" style="--d:0.75s" />
+              <rect class="host" x="105" y="199" width="14" height="14" style="--d:1.03s" />
+              <rect class="host" x="51" y="229" width="14" height="14" style="--d:1.31s" />
+              <rect class="host" x="163" y="105" width="14" height="14" style="--d:1.59s" />
+              <rect class="host" x="345" y="93" width="14" height="14" style="--d:1.87s" />
+              <rect class="host" x="413" y="139" width="14" height="14" style="--d:2.15s" />
+              <rect class="host" x="455" y="199" width="14" height="14" style="--d:2.43s" />
+              <rect class="host" x="397" y="231" width="14" height="14" style="--d:2.71s" />
+              <path class="mast" d="M250 256 260 82 270 256M253 210H267M255 170H265M257 130H263" />
+              <circle class="gw" cx="260" cy="78" r="7" />
+              <text class="lbl" x="276" y="66">GATEWAY</text>
+              <text class="lbl" x="40" y="274">ZONE A</text>
+              <text class="lbl" x="420" y="274">ZONE B</text>
             </g>
 
             <!-- scene 2 · HAB trajectory: ascent, burst, parachute descent,
@@ -202,7 +223,7 @@
               <span class="pj-meta">P-02 · In progress · Target IEEE CONCAPAN 2027</span>
               <span class="pj-title">RF gateway placement</span>
               <span class="pj-text">Longley-Rice (ITM) over SRTM terrain, calibrated with field measurements by ML, feeding an NSGA-II search that trades cost against coverage. Builds on a GA planner in production that cut planning from weeks to hours.</span>
-              <span class="pj-keys">NSGA-II · ITM · Fresnel zone · SRTM / GIS · ML calibration</span>
+              <span class="pj-keys">NSGA-II · Point-to-multipoint · ITM · Fresnel zone · SRTM / GIS · ML calibration</span>
               <span class="pj-bar" aria-hidden="true"></span>
             </button>
           </li>
@@ -319,12 +340,8 @@
             <h3>Certifications</h3>
             <ul class="rows rows-tight">
             <li class="row"><span class="row-when">2026</span><span class="row-what"><a class="cred" href="https://inelinc.com/verify/73583030" target="_blank" rel="noopener">Electricity Markets &amp; Economic Dispatch <span aria-hidden="true">↗</span><span class="visually-hidden"> (certificate)</span></a></span><span class="row-where">INEL</span></li>
-            <li class="row"><span class="row-when">2026</span><span class="row-what">Distribution System Planning (30 h)</span><span class="row-where">INEL</span></li>
             <li class="row"><span class="row-when">2026</span><span class="row-what"><a class="cred" href="https://drive.google.com/file/d/1TcWVutd8N47_6YyvgbxbA6MiC8mvB58H/view" target="_blank" rel="noopener">Industrial Wireless Telemetry, MDS Orbit <span aria-hidden="true">↗</span><span class="visually-hidden"> (certificate)</span></a></span><span class="row-where">GE Vernova</span></li>
             <li class="row"><span class="row-when">2026</span><span class="row-what"><a class="cred" href="https://verify.skilljar.com/c/eonno67gvks2" target="_blank" rel="noopener">ePWRS 115: Power System Faults <span aria-hidden="true">↗</span><span class="visually-hidden"> (certificate)</span></a></span><span class="row-where">SEL</span></li>
-            <li class="row"><span class="row-when">2026</span><span class="row-what"><a class="cred" href="https://c46e136a583f7e334124-ac22991740ab4ff17e21daf2ed577041.ssl.cf1.rackcdn.com/Certificate/ScrumFundamentalsCertified-JosueAldana-1157769.pdf" target="_blank" rel="noopener">Scrum Fundamentals Certified (SFC) <span aria-hidden="true">↗</span><span class="visually-hidden"> (certificate)</span></a></span><span class="row-where">SCRUMstudy</span></li>
-            <li class="row"><span class="row-when">2025</span><span class="row-what">Protection &amp; Relay Training Program</span><span class="row-where">SEL University</span></li>
-            <li class="row"><span class="row-when">2025</span><span class="row-what">Power System Analysis with DIgSILENT PowerFactory</span><span class="row-where">INEL</span></li>
             <li class="row"><span class="row-when">2025</span><span class="row-what"><a class="cred" href="https://drive.google.com/file/d/1BYTdQMG2SmStLIgRLvNi6IIy6n8mNvS9/view" target="_blank" rel="noopener">Computational Optimization for Power System Problems <span aria-hidden="true">↗</span><span class="visually-hidden"> (certificate)</span></a></span><span class="row-where">UTP · Colombia</span></li>
             <li class="row"><span class="row-when">2025</span><span class="row-what"><a class="cred" href="https://drive.google.com/file/d/1kQU9w64sq3-HOwJnnf1B5R20DSNfmYCH/view" target="_blank" rel="noopener">Design Thinking <span aria-hidden="true">↗</span><span class="visually-hidden"> (certificate)</span></a></span><span class="row-where">IEP</span></li>
             <li class="row"><span class="row-when">2025</span><span class="row-what"><a class="cred" href="https://drive.google.com/file/d/1bxFP5phASgW1wr3lFtRyq4-_th1fjbct/view" target="_blank" rel="noopener">Harvard Negotiation Method <span aria-hidden="true">↗</span><span class="visually-hidden"> (certificate)</span></a></span><span class="row-where">IEP</span></li>
@@ -418,7 +435,7 @@
   </div>
 </footer>
 
-<script src="assets/main.js?v=12"></script>
+<script src="assets/main.js?v=13"></script>
 <script>
 /* Ends the intro: hold the finished name for a second, fade, then hand the
    page back. A click or a key skips straight to the fade. */

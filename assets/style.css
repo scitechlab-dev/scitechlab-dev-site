@@ -1447,10 +1447,13 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 .pj-svg .prob { fill: rgba(164, 71, 31, 0.12); stroke: var(--ed-rust); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .pj-svg .ring { fill: none; stroke: var(--ed-rust); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .pj-svg .hit { fill: var(--ed-rust); opacity: 0; }
-/* scene 1 */
-.pj-svg .fres { stroke: var(--ed-rust); stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.pj-svg .wave { stroke: var(--ed-navy); stroke-width: 2.4; opacity: 0; }
-.pj-svg .meas { fill: var(--ed-navy); opacity: 0; }
+/* scene 1: point-to-multipoint */
+.pj-svg .cov { fill: none; stroke: var(--ed-rust); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pj-svg .lnk { stroke: var(--ed-navy); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .55; }
+.pj-svg .pkt { stroke: var(--ed-rust); stroke-width: 3; stroke-dasharray: 0.05 0.95; stroke-dashoffset: 1; opacity: 0; }
+.pj-svg .host { fill: var(--ed-paper); stroke: #9aa1ac; stroke-width: 2; }
+.pj-svg .mast { stroke: var(--ed-navy); stroke-width: 2.2; }
+.pj-svg .gw { fill: var(--ed-rust); stroke: none; }
 /* scene 2 */
 .pj-svg .climb { stroke: var(--ed-navy); stroke-width: 2.6; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .pj-svg .fall { stroke: var(--ed-navy); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -1468,13 +1471,12 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 .scene-0.run .p2 { animation: pj-grow 0.6s ease-out 2.2s forwards; }
 .scene-0.run .ring { animation: pj-ring 1.8s ease-out 2.8s infinite; }
 .scene-0.run .hit { animation: pj-fade 0.3s ease 2.6s forwards; }
-.scene-1.run .fres { animation: pj-draw 1.4s ease-out 0.3s forwards; }
-.scene-1.run .wave { animation: pj-emit 2.1s ease-out infinite; }
-.scene-1.run .w2 { animation-delay: 0.3s; }
-.scene-1.run .w3 { animation-delay: 0.6s; }
-.scene-1.run .m1 { animation: pj-fade 0.3s ease 1.8s forwards; }
-.scene-1.run .m2 { animation: pj-fade 0.3s ease 2.1s forwards; }
-.scene-1.run .m3 { animation: pj-fade 0.3s ease 2.4s forwards; }
+.scene-1.run .cov { animation: pj-cov 2.7s ease-out infinite; }
+.scene-1.run .c2 { animation-delay: 0.9s; }
+.scene-1.run .c3 { animation-delay: 1.8s; }
+.scene-1.run .lnk { animation: pj-draw 0.45s ease-out var(--d) forwards; }
+.scene-1.run .host { animation: pj-host 0.3s ease var(--d) forwards; }
+.scene-1.run .pkt { animation: pj-fade 0.2s ease var(--d) forwards, pj-uplink 1.3s linear var(--d) infinite; }
 .scene-2.run .climb { animation: pj-draw 1.4s ease-in 0.2s forwards; }
 .scene-2.run .burst-c, .scene-2.run .burst { animation: pj-fade 0.2s ease 1.6s forwards; }
 .scene-2.run .fall { animation: pj-draw 2.4s ease-out 1.8s forwards; }
@@ -1486,11 +1488,15 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
 @keyframes pj-ring { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
 @keyframes pj-draw { to { stroke-dashoffset: 0; } }
 @keyframes pj-emit { 0% { opacity: 0; } 20% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes pj-cov { 0% { opacity: .8; transform: scale(.3); } 100% { opacity: 0; transform: scale(5.2); } }
+@keyframes pj-host { to { fill: var(--ed-navy); stroke: var(--ed-navy); } }
+@keyframes pj-uplink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* reduced motion: every scene shows its finished state, nothing moves */
 @media (prefers-reduced-motion: reduce) {
-  .pj-svg .msg, .pj-svg .hit, .pj-svg .meas, .pj-svg .burst, .pj-svg .burst-c, .pj-svg .prob, .pj-svg .wave { opacity: 1; }
-  .pj-svg .fres, .pj-svg .climb, .pj-svg .fall { stroke-dashoffset: 0; }
+  .pj-svg .msg, .pj-svg .hit, .pj-svg .burst, .pj-svg .burst-c, .pj-svg .prob { opacity: 1; }
+  .pj-svg .lnk, .pj-svg .climb, .pj-svg .fall { stroke-dashoffset: 0; }
+  .pj-svg .host { fill: var(--ed-navy); stroke: var(--ed-navy); }
   .pj-svg .payload { display: none; }
   .pj-svg .payload-static { display: inline; }
   .pj-item.is-on .pj-bar { display: none; }
