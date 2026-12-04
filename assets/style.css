@@ -1602,6 +1602,13 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
   font-family: var(--mono); font-size: 11.5px; color: var(--ed-ink-faint);
 }
 
+/* "Powered by Vexia Systems" credit, shared by the home footer and the
+   article/page footers. Quiet, mono, same tone as the meta next to it. */
+.powered { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); }
+.ed-foot-meta .powered { color: var(--ed-ink-faint); }
+.powered a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.powered a:hover { color: var(--ink); }
+
 .ed-foot-meta::before { content: ""; position: absolute; top: 0; left: 40px; right: 40px; border-top: 1px solid var(--ed-rule); }
 @media (max-width: 620px) { .ed-foot-meta::before { left: 20px; right: 20px; } }
 
