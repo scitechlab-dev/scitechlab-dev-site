@@ -1602,12 +1602,17 @@ a.serie-nav-next:hover .serie-nav-title { color: var(--accent-hi); }
   font-family: var(--mono); font-size: 11.5px; color: var(--ed-ink-faint);
 }
 
-/* "Powered by Vexia Systems" credit, shared by the home footer and the
-   article/page footers. Quiet, mono, same tone as the meta next to it. */
-.powered { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); }
-.ed-foot-meta .powered { color: var(--ed-ink-faint); }
-.powered a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.powered a:hover { color: var(--ink); }
+/* "Powered by Vexia Systems": its own small centred line at the very bottom
+   of every footer, logo + text, the whole thing one link. */
+.powered-row { display: flex; justify-content: center; padding: 0 20px 16px; --pw-bg: var(--band); }
+.ed-foot .powered-row { --pw-bg: var(--ed-paper); }
+.site-footer .powered-row { padding: 12px 20px 0; }
+.powered { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .02em; color: var(--ink-faint); text-decoration: none; opacity: .85; }
+.ed-foot .powered { color: var(--ed-ink-faint); }
+.powered:hover { opacity: 1; color: var(--ink); }
+.ed-foot .powered:hover { color: var(--ed-navy); }
+.pw-logo { flex: none; display: block; }
+.pw-logo circle { fill: var(--pw-bg); }
 
 .ed-foot-meta::before { content: ""; position: absolute; top: 0; left: 40px; right: 40px; border-top: 1px solid var(--ed-rule); }
 @media (max-width: 620px) { .ed-foot-meta::before { left: 20px; right: 20px; } }
